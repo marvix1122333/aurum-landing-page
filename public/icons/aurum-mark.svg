@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68" fill="none" role="img" aria-label="AURUM">
+  <g stroke="#BFA045" fill="none">
+    <circle cx="34" cy="34" r="32.4" stroke-width="1.1" />
+    <circle cx="34" cy="34" r="29.4" stroke-width="0.55" opacity="0.7" />
+  </g>
+  <g stroke="#BFA045" stroke-width="0.7" stroke-linecap="round" opacity="0.9">
+    <path d="M34 7.6v2.8" />
+    <path d="M47.2 11.14l1.4-2.43" />
+    <path d="M56.86 20.8l2.43-1.4" />
+    <path d="M60.4 34h2.8" />
+    <path d="M56.86 47.2l2.43 1.4" />
+    <path d="M47.2 56.86l1.4 2.43" />
+    <path d="M34 60.4v2.8" />
+    <path d="M20.8 56.86l-1.4 2.43" />
+    <path d="M11.14 47.2l-2.43 1.4" />
+    <path d="M7.6 34H4.8" />
+    <path d="M11.14 20.8L8.71 19.4" />
+    <path d="M20.8 11.14L19.4 8.71" />
+  </g>
+  <g fill="#BFA045">
+    <path d="M33 2.6h2L19.6 65.4h-5.8z" />
+    <path d="M33 2.6h2l19.2 62.8h-5.8z" />
+    <path d="M20.9 43.4h26.2v1.8H20.9z" />
+  </g>
+  <g fill="#BFA045">
+    <path d="M34 34l-12.6-6.8-1.2 1.4 11.8 7z" />
+    <path d="M34 34l15.2-11.8 1.4 1.2-14.4 12z" />
+  </g>
+  <circle cx="34" cy="34" r="2" fill="#BFA045" />
+</svg>

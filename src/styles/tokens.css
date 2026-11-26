@@ -1,0 +1,89 @@
+/**
+ * Design tokens — AURUM
+ * ---------------------------------------------------------------------------
+ * A dark, warm, gold-accented palette for a luxury Swiss watch landing page.
+ *
+ * Raw palette values and semantic aliases live on :root as plain CSS
+ * variables, so they can be used anywhere: `color: var(--ink)`.
+ *
+ * Their Tailwind counterparts (`bg-gold`, `text-ink-muted`, `font-condensed`,
+ * ...) are registered in `src/index.css` via `@theme inline`, so there is only
+ * ever one source of truth for each value.
+ */
+
+:root {
+  /* --------------------------------------------------------------------- */
+  /* Colors                                                                */
+  /* --------------------------------------------------------------------- */
+
+  /* Gold — brand / accent */
+  --gold: #bfa045;
+  --gold-hover: #ac903e;
+  --gold-active: #998037;
+  --gold-deep: #8f7834;
+  --gold-dark: #736029;
+  --gold-darker: #433818;
+  --gold-light: #ebe2c5;
+  --gold-tint: #f9f6ec;
+  --gold-bright: #d9c393;
+
+  /* Glow — tinted golden-brown panels */
+  --glow: #725716;
+  --glow-deep: #564111;
+  --glow-darker: #44340d;
+
+  /* Backgrounds and surfaces */
+  --background: #080706;
+  --background-alt: #0e0c0b;
+  --surface-card: #181512;
+  --surface-raised: #1e1a17;
+  --border: #28231e;
+
+  /* Text */
+  --ink: #f9f6ec;
+  --ink-muted: #bcbbb9;
+  --ink-on-gold: #080706;
+
+  /* Hero accents — sampled from the AURUM design */
+  --ghost-ink: #281e08;
+  --cta-from: #191307;
+  --cta-to: #251f0f;
+  --cta-border: #4a4537;
+  --ticker-ink: #6e6e6e;
+
+  /* Semantic aliases (kept from the original token set) */
+  --brand: var(--gold);
+  --brand-hover: var(--gold-hover);
+  --brand-foreground: var(--ink-on-gold);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink-on-gold);
+  --surface: var(--background);
+  --surface-muted: var(--background-alt);
+  --ring: var(--gold);
+
+  /* --------------------------------------------------------------------- */
+  /* Typography                                                            */
+  /* --------------------------------------------------------------------- */
+
+  /* Display / headings — self-hosted from public/fonts/ */
+  --font-family-heading: 'Cinzel Decorative', ui-serif, Georgia,
+    'Times New Roman', serif;
+
+  /* Body / UI — @fontsource-variable/manrope */
+  --font-family-body: 'Manrope Variable', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+
+  /* Condensed labels — @fontsource/anton */
+  --font-family-condensed: 'Anton', ui-sans-serif, system-ui, sans-serif;
+
+  /* Serif — @fontsource/cormorant-garamond */
+  --font-family-serif: 'Cormorant Garamond', ui-serif, Georgia,
+    'Times New Roman', serif;
+
+  /* --------------------------------------------------------------------- */
+  /* Layout                                                                */
+  /* --------------------------------------------------------------------- */
+
+  --container-width: 93rem;
+  --container-gutter: clamp(1.5rem, 6.94vw, 7.5rem);
+}
