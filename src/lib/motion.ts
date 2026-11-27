@@ -109,3 +109,35 @@ export const outlineSheen: TargetAndTransition = {
   backgroundPosition: ['160% 50%', '-60% 50%'],
   transition: { duration: 1.5, repeat: Infinity, repeatDelay: 6.5, ease: 'easeInOut' },
 }
+
+/* -------------------------------------------------------------------------- */
+/* Collection                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/** Cards enter from the right, 0.1s apart. */
+export const collectionStagger: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
+  },
+}
+
+/** One collection card: slides in from the right and fades up into place. */
+export const collectionCard: Variants = {
+  hidden: { opacity: 0, x: 64, y: 24 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    transition: { duration: 0.8, ease: easeHero },
+  },
+}
+
+/** The photograph is wiped in from the bottom, after its card has settled. */
+export const collectionPhoto: Variants = {
+  hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
+  visible: {
+    clipPath: 'inset(0% 0% 0% 0%)',
+    transition: { duration: 0.9, ease: easeHero, delay: 0.12 },
+  },
+}

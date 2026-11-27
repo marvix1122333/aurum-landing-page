@@ -17,8 +17,9 @@ const DRAWN_ANGLE = { hour: 45.224, minute: 310.245, second: 102.476 }
 /**
  * Hero watch artwork. The dial, case and hands live in an SVG document, so we
  * mount it as an <object> and drive the three hands from the visitor's clock:
- * the second hand beats like a 28,800 vph movement, the minute and hour hands
- * sweep continuously. Reduced-motion visitors get one correct, still frame.
+ * the second hand ticks once a second like a classic deadbeat movement, while
+ * the minute and hour hands sweep. Reduced-motion visitors get one correct,
+ * still frame.
  */
 export function WatchFace() {
   const objectRef = useRef<HTMLObjectElement>(null)
@@ -56,15 +57,15 @@ export function WatchFace() {
       const seconds = now.getSeconds() + now.getMilliseconds() / 1000
       // A classic deadbeat seconds hand: one tick per second, on the second.
       const tick = Math.floor(seconds)
+      const minutes = now.getMinutes() + seconds / 60
+      const hours = (now.getHours() % 12) + minutes / 60
+
+      hands.minute.style.transform = `rotate(${(minutes * 6 - DRAWN_ANGLE.minute).toFixed(3)}deg)`
+      hands.hour.style.transform = `rotate(${(hours * 30 - DRAWN_ANGLE.hour).toFixed(3)}deg)`
 
       if (tick !== lastTick || !schedule) {
         lastTick = tick
-        const minutes = now.getMinutes() + seconds / 60
-        const hours = (now.getHours() % 12) + minutes / 60
-
         hands.second.style.transform = `rotate(${(tick * 6 - DRAWN_ANGLE.second).toFixed(3)}deg)`
-        hands.minute.style.transform = `rotate(${(minutes * 6 - DRAWN_ANGLE.minute).toFixed(3)}deg)`
-        hands.hour.style.transform = `rotate(${(hours * 30 - DRAWN_ANGLE.hour).toFixed(3)}deg)`
       }
 
       if (schedule) frame = requestAnimationFrame(() => paint(true))
@@ -74,7 +75,7 @@ export function WatchFace() {
       if (attached) return
       if (!readHands()) return
       attached = true
-      lastBeat = -1
+      lastTick = -1
       paint(!reduceMotion)
     }
 
