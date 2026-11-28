@@ -2,7 +2,7 @@
 
 ## Overview
 
-Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4, Framer Motion, and Lenis. No page sections have been built yet.
+Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4, Framer Motion, and Lenis. The hero, specifications ticker and collection row are built; React Router provides `/`, `/collection`, `/watch/:slug` and a 404.
 
 ## Commands
 
@@ -12,7 +12,11 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 
 ## Structure
 
-- `src/App.tsx` — root component; wraps the app in `SmoothScroll`
+- `src/App.tsx` — router: `/` (home), `/collection`, `/watch/:slug`, `*` (404), all inside `SmoothScroll`
+- `src/components/layout/Layout.tsx` — shared shell (Header, `<Outlet />`, Footer); resets Lenis to the top on navigation and fades each page in
+- `src/components/layout/Footer.tsx` — footer placeholder, mounted by the Layout
+- `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, image, description, specs)
+- `src/pages/` — routed pages (Home, CollectionPage, WatchPage, NotFound)
 - `src/components/layout/SmoothScroll.tsx` — Lenis setup (root instance, `autoRaf`, smooth wheel, anchors)
 - `src/components/ui/` — reusable UI primitives
 - `src/sections/` — landing-page sections
@@ -21,6 +25,17 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - `src/styles/tokens.css` — single source of truth for design tokens (colors, fonts, layout)
 - `src/styles/fonts.css` — self-hosted `@font-face` declarations (Cinzel Decorative)
 - `src/index.css` — Tailwind import, `@theme inline` token-to-utility mapping, `container-site` utility, base styles
+
+## Design rules
+
+- Aesthetic: dark, warm, luxurious, editorial. Spacious and quiet. Generous whitespace, one idea per viewport.
+- Layout: all content sits on one container (max-width 1280px, consistent side padding) and one 12-column grid. Left edges align across sections. Section vertical padding uses a single token (`--space-section: clamp(96px, 12vw, 160px)`). Spacing on an 8px scale only.
+- Surfaces: 1px hairline borders and warm glows instead of drop shadows. Sharp corners; the signature button has one rounded corner as in the hero.
+- Gold is restrained: eyebrows, prices, primary buttons, key accents. Never more than one large gold-filled element per viewport.
+- Signature motifs to reuse on every page: gold-line eyebrow, outlined ghost numerals, outlined gold display word, serif italic accent, slow parallax.
+- Type: Cinzel Decorative for display, Cormorant Garamond for names/prices/quotes, Manrope for UI and body, Anton for condensed labels.
+- Consistency: every page uses the same Header, Footer, buttons, cards, and motion presets from `src/lib/motion.ts`. Never create a one-off style; extend tokens or components.
+- Every product (cards in any section) links to its product page. Cards use the stretched-link pattern (the title is the link, its `::after` covers the card); buttons inside cards are separate links with a higher z-index. No nested interactive elements.
 
 ## Rules
 

@@ -1,19 +1,25 @@
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { Layout } from './components/layout/Layout'
 import { SmoothScroll } from './components/layout/SmoothScroll'
-import { Header } from './components/layout/Header'
-import { Hero } from './sections/Hero'
-import { Ticker } from './sections/Ticker'
-import { Collection } from './sections/Collection'
+import { CollectionPage } from './pages/CollectionPage'
+import { Home } from './pages/Home'
+import { NotFound } from './pages/NotFound'
+import { WatchPage } from './pages/WatchPage'
 
 function App() {
   return (
-    <SmoothScroll>
-      <Header />
-      <main id="main-content">
-        <Hero />
-        <Ticker />
-        <Collection />
-      </main>
-    </SmoothScroll>
+    <BrowserRouter>
+      <SmoothScroll>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="collection" element={<CollectionPage />} />
+            <Route path="watch/:slug" element={<WatchPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </SmoothScroll>
+    </BrowserRouter>
   )
 }
 

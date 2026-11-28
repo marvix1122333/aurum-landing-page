@@ -7,48 +7,14 @@ import {
   useTransform,
 } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
-import { WatchCard, type Watch } from '../components/ui/WatchCard'
+import type {
+  KeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react'
+import { WatchCard } from '../components/ui/WatchCard'
+import { watchesByPrice } from '../data/watches'
 import { collectionStagger, eyebrowText, lineGrow, viewportOnce } from '../lib/motion'
-
-const watches: Watch[] = [
-  {
-    number: '01',
-    name: 'Regulateur',
-    reference: 'REF. AU-001',
-    material: 'ROSE GOLD',
-    price: 'CHF 8,400',
-    image: '/images/collection/regulateur.webp',
-    alt: 'Regulateur rose gold watch with a cream dial on a brown leather strap',
-  },
-  {
-    number: '02',
-    name: 'Chronographe',
-    reference: 'REF. AU-002',
-    material: 'PLATINUM',
-    price: 'CHF 14,200',
-    image: '/images/collection/chronographe.webp',
-    alt: 'Chronographe platinum watch with a black dial and a black mesh strap',
-  },
-  {
-    number: '03',
-    name: 'Tourbillon',
-    reference: 'REF. AU-003',
-    material: 'WHITE GOLD',
-    price: 'CHF 32,000',
-    image: '/images/collection/tourbillon.webp',
-    alt: 'Tourbillon white gold watch with a black dial and a black mesh strap',
-  },
-  {
-    number: '04',
-    name: '[CHECK: name]',
-    reference: 'REF. AU-004',
-    material: '[CHECK]',
-    price: 'CHF [CHECK]',
-    image: '/images/collection/perpetuel.webp',
-    alt: 'Perpetual calendar watch with a black dial and a steel case',
-  },
-]
 
 const CURSOR_SIZE = 72
 
@@ -75,6 +41,7 @@ export function Collection() {
   const [dragging, setDragging] = useState(false)
   const [hovered, setHovered] = useState<number | null>(null)
   const [finePointer, setFinePointer] = useState(false)
+  const movedRef = useRef(false)
 
   /* Progress bar. */
   const progress = useMotionValue(0)
@@ -148,6 +115,7 @@ export function Collection() {
 
     settleRef.current?.stop()
     settleRef.current = null
+    movedRef.current = false
     dragRef.current = {
       active: true,
       startX: event.clientX,
@@ -172,6 +140,7 @@ export function Collection() {
     if (!viewport) return
 
     viewport.scrollLeft = drag.startScroll - (event.clientX - drag.startX)
+    if (Math.abs(event.clientX - drag.startX) > 6) movedRef.current = true
 
     const now = performance.now()
     const elapsed = now - drag.lastTime
@@ -236,6 +205,14 @@ export function Collection() {
     })
   }
 
+  function handleClickCapture(event: ReactMouseEvent<HTMLDivElement>) {
+    if (!movedRef.current) return
+    /* A drag that ends on a card must not also open its product page. */
+    event.preventDefault()
+    event.stopPropagation()
+    movedRef.current = false
+  }
+
   return (
     <section
       id="collection"
@@ -280,6 +257,8 @@ export function Collection() {
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onKeyDown={handleKeyDown}
+        onClickCapture={handleClickCapture}
+        onDragStart={(event) => event.preventDefault()}
         className={`mt-[clamp(2.5rem,3.24vw,3.5rem)] overflow-x-auto overscroll-x-contain pt-2 pb-1 select-none [scrollbar-width:none] [@media(pointer:fine)]:cursor-none [&::-webkit-scrollbar]:hidden ${
           dragging ? 'cursor-grabbing' : ''
         }`}
@@ -296,10 +275,11 @@ export function Collection() {
           }}
           className="flex w-max items-stretch gap-[clamp(1.25rem,3.24vw,3.5rem)]"
         >
-          {watches.map((watch, index) => (
+          {watchesByPrice.map((watch, index) => (
             <WatchCard
-              key={watch.number}
+              key={watch.slug}
               watch={watch}
+              number={String(index + 1).padStart(2, '0')}
               dimmed={hovered !== null && hovered !== index}
               onHoverChange={(hovering) => setHovered(hovering ? index : null)}
             />

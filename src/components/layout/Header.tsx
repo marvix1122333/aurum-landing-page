@@ -1,13 +1,14 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useLenis } from 'lenis/react'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { easeOut, headerDrop } from '../../lib/motion'
 
 const navLinks = [
-  { label: 'Collection', href: '#collection' },
-  { label: 'Craftsmanship', href: '#craftsmanship' },
-  { label: 'Heritage', href: '#heritage' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Collection', to: '/collection' },
+  { label: 'Craftsmanship', to: '/#craftsmanship' },
+  { label: 'Heritage', to: '/#heritage' },
+  { label: 'Contact', to: '/#contact' },
 ]
 
 export function Header() {
@@ -38,8 +39,8 @@ export function Header() {
       className="relative z-40 border-b border-border"
     >
       <div className="container-site flex h-[clamp(4.5rem,6.94vw,7.5rem)] items-center justify-between">
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="group flex items-center gap-[clamp(0.5rem,0.64vw,0.7rem)]"
           aria-label="AURUM — home"
         >
@@ -51,18 +52,18 @@ export function Header() {
           <span className="font-body text-[clamp(0.95rem,1.22vw,1.3rem)] font-light tracking-[0.2em] text-gold-bright">
             AURUM
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-[clamp(1.5rem,5.77vw,6.35rem)] lg:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.to}
               className="group relative py-2 text-[clamp(0.8125rem,0.9vw,1rem)] uppercase tracking-[0.16em] text-ink-muted transition-colors duration-300 hover:text-gold"
             >
               {link.label}
               <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100" />
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -114,17 +115,21 @@ export function Header() {
               className="container-site flex flex-1 flex-col justify-center gap-2"
             >
               {navLinks.map((link, index) => (
-                <motion.a
+                <motion.div
                   key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.06 * index + 0.1, ease: easeOut }}
-                  className="border-b border-border/60 py-5 font-heading text-[1.75rem] text-ink transition-colors hover:text-gold"
+                  className="border-b border-border/60"
                 >
-                  {link.label}
-                </motion.a>
+                  <Link
+                    to={link.to}
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-5 font-heading text-[1.75rem] text-ink transition-colors hover:text-gold"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
