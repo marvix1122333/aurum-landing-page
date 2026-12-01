@@ -1,8 +1,9 @@
 /**
- * The AURUM catalogue — the single source of truth for every piece.
+ * The catalogue — the single source of truth for every piece.
  *
- * Prices are plain numbers so pages can sort and format them; `formatPrice`
- * renders them the way the brand writes them (`CHF 8,400`).
+ * Names describe what is visible in the photograph (material, dial, feature,
+ * type); brands live in their own field and references are internal codes.
+ * Prices are plain numbers so pages can sort and format them.
  */
 
 export type WatchSpecs = {
@@ -21,10 +22,21 @@ export type Watch = {
   slug: string
   brand: string
   name: string
-  /** Reference without the "REF." prefix, e.g. "AU-001". */
+  /** Internal reference without the "REF." prefix, e.g. "AU-001". */
   ref: string
+  /** Primary case/bracelet material, e.g. "18k Rose Gold". */
+  material: string
+  /** Visible dial colour, e.g. "Black", "Blue", "Gold". */
+  dialColor: string
+  /** Surface treatment, e.g. "Polished rose gold" or "Diamond-set, polished". */
   finish: string
+  /** Material family, used by the filters and the home-page tabs. */
+  materialGroup: MaterialGroup
   price: number
+  /** Pre-sale price. Present only while the piece is on offer. */
+  originalPrice?: number
+  /** Last day of the offer, ISO date. */
+  saleEndsAt?: string
   image: string
   /** Tight crop of the dial, used by the product-page gallery. */
   detailImage: string
@@ -36,171 +48,430 @@ export type Watch = {
   specs: WatchSpecs
 }
 
-/** Catalogue order is highest price first. */
+/** Material families, cheapest to most precious. */
+export const materialGroups = [
+  'Steel & ceramic',
+  'Gold & steel',
+  'Solid gold',
+  'Diamond-set',
+] as const
+
+export type MaterialGroup = (typeof materialGroups)[number]
+
+/**
+ * Curated order — the "Featured" sort and the home page. It deliberately
+ * alternates houses, materials and prices instead of running down the range.
+ */
 export const watches: Watch[] = [
   {
-    slug: 'perpetuel',
+    slug: 'rose-gold-black-dial-minimalist',
     brand: 'AURUM',
-    name: 'Perpetuel',
-    ref: 'AU-004',
-    finish: 'White Gold',
-    price: 48_000,
-    image: '/images/collection/perpetuel.webp',
-    detailImage: '/images/collection/perpetuel-detail.webp',
-    tagline: 'A calendar that remembers the centuries.',
-    description:
-      'A perpetual calendar that keeps the leap years until 2100 without correction. Day, date and month sit on a black dial beneath a white gold case, hand-finished in the Vallée de Joux.',
-    highlights: [
-      'Perpetual calendar, correct through 2100',
-      'Hand-finished Calibre AU-04',
-      '72-hour power reserve',
-    ],
-    chapters: [
-      {
-        title: 'The dial',
-        body: 'Day, date and month on three silver counters, set into a black sunburst dial. The moonphase aperture is cut by hand and framed in white gold, so the calendar reads as one quiet composition.',
-      },
-      {
-        title: 'The movement',
-        body: 'Calibre AU-04 is assembled from 312 parts, with a solid gold rotor and bridges bevelled and decorated in the Vallée de Joux. It needs no correction until 2100.',
-      },
-      {
-        title: 'The case',
-        body: 'A 40 mm case in 18k white gold, polished and brushed by hand over eleven hours. Water resistant to 50 metres.',
-      },
-    ],
-    specs: {
-      case: '40 mm · 18k white gold',
-      movement: 'AURUM Calibre AU-04 · automatic perpetual calendar',
-      waterResistance: '50 m',
-      powerReserve: '72 hours',
-    },
-  },
-  {
-    slug: 'tourbillon',
-    brand: 'AURUM',
-    name: 'Tourbillon',
-    ref: 'AU-003',
-    finish: 'White Gold',
-    price: 32_000,
-    image: '/images/collection/tourbillon.webp',
-    detailImage: '/images/collection/tourbillon-detail.webp',
-    tagline: 'One revolution a minute, for a lifetime.',
-    description:
-      'A flying tourbillon suspended beneath a smoked sapphire dial. The cage turns once a minute, its balance regulated to chronometer standards.',
-    highlights: [
-      'Flying tourbillon, 60-second rotation',
-      'Chronometer-certified Calibre AU-03',
-      '100-hour power reserve',
-    ],
-    chapters: [
-      {
-        title: 'The dial',
-        body: 'An openworked black dial leaves the tourbillon cage visible at six o’clock. White gold hands and indices catch the light without competing with the mechanism.',
-      },
-      {
-        title: 'The movement',
-        body: 'The hand-wound AU-03 suspends its cage from a single bridge, removing the upper carriage and letting more light into the escapement. Each cage is assembled and regulated by one watchmaker.',
-      },
-      {
-        title: 'The case',
-        body: '41 mm of 18k white gold, with a sapphire caseback that frames the movement. Water resistant to 30 metres.',
-      },
-    ],
-    specs: {
-      case: '41 mm · 18k white gold',
-      movement: 'AURUM Calibre AU-03 · hand-wound flying tourbillon',
-      waterResistance: '30 m',
-      powerReserve: '100 hours',
-    },
-  },
-  {
-    slug: 'chronographe',
-    brand: 'AURUM',
-    name: 'Chronographe',
-    ref: 'AU-002',
-    finish: 'Platinum',
+    name: 'Rose Gold Black-Dial Minimalist',
+    ref: 'AU-001',
+    material: '18k Rose Gold',
+    dialColor: 'Black',
+    finish: 'Polished rose gold',
+    materialGroup: 'Solid gold',
     price: 14_200,
-    image: '/images/collection/chronographe.webp',
-    detailImage: '/images/collection/chronographe-detail.webp',
-    tagline: 'Measured in fifths of a second.',
+    originalPrice: 16_800,
+    saleEndsAt: '2027-02-14',
+    image: '/images/collection/rose-gold-minimalist.webp',
+    detailImage: '/images/collection/rose-gold-minimalist-detail.webp',
+    tagline: 'Nothing but the hour.',
     description:
-      'A column-wheel chronograph in platinum, with two counters on a black dial and a case polished by hand. The pushers fall exactly where the fingers expect them.',
+      'A slim rose gold case, a black dial and a black mesh bracelet. The three hands are the only interruption.',
     highlights: [
-      'Column-wheel chronograph',
-      '950 platinum case',
-      '60-hour power reserve',
+      '18k rose gold case',
+      'Black dial with rose gold hands',
+      'Black Milanese mesh bracelet',
     ],
     chapters: [
       {
         title: 'The dial',
-        body: 'Two recessed counters and a tachymeter scale on a black dial. The pushers are shaped to fall exactly where the fingers expect them, with a crisp, mechanical return.',
+        body: 'A matte black dial is divided by fine printed rays, with rose gold hands and no numerals. The effect is quiet: the time reads at a glance, then the dial disappears again.',
       },
       {
         title: 'The movement',
-        body: 'Calibre AU-02 is a column-wheel chronograph with a vertical clutch, so the seconds hand starts without a jump and the chronograph can run continuously without wear.',
+        body: 'A hand-wound calibre, finished with Geneva stripes and blued screws, visible through a sapphire caseback. The watch is built to be read from the front and admired from the back.',
       },
       {
         title: 'The case',
-        body: '39 mm in 950 platinum, hand-polished and finished with a fine brushed flank. Water resistant to 50 metres.',
+        body: 'A 40 mm case in 18k rose gold, polished by hand and paired with a Milanese mesh bracelet. Water resistant to 30 metres.',
       },
     ],
     specs: {
-      case: '39 mm · 950 platinum',
-      movement: 'AURUM Calibre AU-02 · automatic column-wheel chronograph',
-      waterResistance: '50 m',
+      case: '40 mm · 18k rose gold',
+      movement: 'Hand-wound · Geneva-striped',
+      waterResistance: '30 m',
       powerReserve: '60 hours',
     },
   },
   {
-    slug: 'regulateur',
-    brand: 'AURUM',
-    name: 'Regulateur',
-    ref: 'AU-001',
-    finish: 'Rose Gold',
-    price: 8_400,
-    image: '/images/collection/regulateur.webp',
-    detailImage: '/images/collection/regulateur-detail.webp',
-    tagline: 'The minutes take the centre.',
+    slug: 'diamond-gold-roman-date',
+    brand: 'Rolex',
+    name: 'Diamond-Set Gold Roman Date',
+    ref: 'RX-005',
+    material: 'Diamond-Set Gold & Steel',
+    dialColor: 'Gold',
+    finish: 'Diamond-set, polished',
+    materialGroup: 'Diamond-set',
+    price: 48_000,
+    image: '/images/shop/rolex/diamond-gold-roman-date.webp',
+    detailImage: '/images/shop/rolex/diamond-gold-roman-date-detail.webp',
+    tagline: 'A gold dial under a field of diamonds.',
     description:
-      'A classical regulator, its minutes at the centre and the hours on their own track. Rose gold, a cream dial and a hand-wound movement finished by hand.',
+      'A gold dial with Roman numerals, framed by a case and bracelet set with brilliant-cut diamonds. Two-tone links and a date aperture keep the composition warm rather than cold.',
     highlights: [
-      'Regulator display',
-      'Hand-wound Calibre AU-01',
-      '65-hour power reserve',
+      'Full diamond-set case and bracelet',
+      'Gold dial with Roman numerals',
+      'Date aperture at three o’clock',
     ],
     chapters: [
       {
         title: 'The dial',
-        body: 'Minutes at the centre, hours on their own track at twelve. A cream dial with rose gold indices and a railway minute scale, printed one colour at a time.',
+        body: 'A champagne-gold dial is set with black Roman numerals, with the date under a gold-framed aperture. The result balances brilliance with one genuinely practical detail.',
       },
       {
-        title: 'The movement',
-        body: 'Calibre AU-01 is hand-wound and hand-finished, with Geneva stripes and blued screws visible through the caseback. Wound daily, it settles into a quiet rhythm.',
+        title: 'The stones',
+        body: 'Brilliant-cut diamonds are set by hand across the bezel, case and bracelet. Each stone is chosen for colour and clarity so the surface reads as one continuous light.',
       },
       {
         title: 'The case',
-        body: '38 mm in 18k rose gold, with a slim bezel and a warm, low profile on the wrist. Water resistant to 30 metres.',
+        body: 'A 36 mm gold and steel case, polished by hand and finished with a diamond-set crown. Water resistant to 100 metres.',
       },
     ],
     specs: {
-      case: '38 mm · 18k rose gold',
-      movement: 'AURUM Calibre AU-01 · hand-wound regulator',
-      waterResistance: '30 m',
+      case: '36 mm · diamond-set gold & steel',
+      movement: 'Automatic · date',
+      waterResistance: '100 m',
+      powerReserve: '55 hours',
+    },
+  },
+  {
+    slug: 'black-ceramic-diver',
+    brand: 'Rolex',
+    name: 'Black Ceramic Diver',
+    ref: 'RX-001',
+    material: 'Black Ceramic & Steel',
+    dialColor: 'Black',
+    finish: 'Matte black',
+    materialGroup: 'Steel & ceramic',
+    price: 6_900,
+    originalPrice: 8_000,
+    saleEndsAt: '2027-01-31',
+    image: '/images/shop/rolex/black-ceramic-diver.webp',
+    detailImage: '/images/shop/rolex/black-ceramic-diver-detail.webp',
+    tagline: 'Built for depth, dressed in black.',
+    description:
+      'A black ceramic bezel and case over a matte black dial, with luminous markers and a date window. The bracelet continues the monochrome finish to the clasp.',
+    highlights: ['Black ceramic bezel', 'Luminous hour markers', 'Date aperture at three o’clock'],
+    chapters: [
+      {
+        title: 'The dial',
+        body: 'A matte black dial carries round and baton markers filled with luminous material. The date sits under a black-framed aperture, keeping the face even.',
+      },
+      {
+        title: 'The movement',
+        body: 'A chronometer-rated automatic with a 70-hour reserve, protected by a soft-iron cage and a screw-down caseback. It is the most contemporary piece in the range.',
+      },
+      {
+        title: 'The case',
+        body: 'A 40 mm black ceramic and steel case with a unidirectional diving bezel. Water resistant to 300 metres.',
+      },
+    ],
+    specs: {
+      case: '40 mm · black ceramic & steel',
+      movement: 'Automatic · chronometer',
+      waterResistance: '300 m',
+      powerReserve: '70 hours',
+    },
+  },
+  {
+    slug: 'rose-gold-speckled-subdial',
+    brand: 'AURUM',
+    name: 'Rose Gold Speckled-Dial Subdial',
+    ref: 'AU-003',
+    material: '18k Rose Gold',
+    dialColor: 'Black',
+    finish: 'Polished rose gold',
+    materialGroup: 'Solid gold',
+    price: 18_400,
+    image: '/images/collection/rose-gold-speckled-subdial.webp',
+    detailImage: '/images/collection/rose-gold-speckled-subdial-detail.webp',
+    tagline: 'A quiet dial, a single beating counter.',
+    description:
+      'A rose gold case with a black speckled dial and a silver arc across the top. The subdial at nine keeps the composition calm.',
+    highlights: [
+      'Subdial at nine o’clock',
+      'Speckled black dial with a silver arc',
+      'Rose gold case and mesh bracelet',
+    ],
+    chapters: [
+      {
+        title: 'The dial',
+        body: 'A black speckled dial is cut by a polished silver arc and a single subdial. Rose gold hands and markers pick up the warmth of the case.',
+      },
+      {
+        title: 'The movement',
+        body: 'A hand-wound calibre, regulated in five positions before it is cased. The subdial runs on its own wheel train, so the face reads as two quiet layers.',
+      },
+      {
+        title: 'The case',
+        body: 'A 40 mm case in 18k rose gold, with a slim bezel and a black mesh bracelet. Water resistant to 50 metres.',
+      },
+    ],
+    specs: {
+      case: '40 mm · 18k rose gold',
+      movement: 'Hand-wound · subdial',
+      waterResistance: '50 m',
       powerReserve: '65 hours',
+    },
+  },
+  {
+    slug: 'diamond-steel-blue-wave',
+    brand: 'Rolex',
+    name: 'Diamond-Set Steel Blue Wave',
+    ref: 'RX-003',
+    material: 'Diamond-Set Steel',
+    dialColor: 'Blue',
+    finish: 'Diamond-set, polished',
+    materialGroup: 'Diamond-set',
+    price: 32_000,
+    originalPrice: 39_000,
+    saleEndsAt: '2027-01-15',
+    image: '/images/shop/rolex/diamond-steel-blue-wave.webp',
+    detailImage: '/images/shop/rolex/diamond-steel-blue-wave-detail.webp',
+    tagline: 'A wave dial held in diamonds.',
+    description:
+      'A blue wave dial and a diamond-set bezel, framed by a steel case with a gold crown. The bracelet carries the same wave texture around the wrist.',
+    highlights: [
+      'Diamond-set bezel',
+      'Blue wave dial with a date aperture',
+      'Gold crown against steel',
+    ],
+    chapters: [
+      {
+        title: 'The dial',
+        body: 'A blue dial is worked into a wave pattern, with applied markers and a date at three o’clock. The date sits in a plain aperture, without a magnifier interrupting the blue field.',
+      },
+      {
+        title: 'The stones',
+        body: 'The bezel is set with baguette and brilliant-cut diamonds in a continuous ring. Steel and gold are left visible between the stones so the watch still reads as a sports watch.',
+      },
+      {
+        title: 'The case',
+        body: 'A 40 mm steel case with a diamond-set bezel and a gold crown. Water resistant to 100 metres.',
+      },
+    ],
+    specs: {
+      case: '40 mm · diamond-set steel',
+      movement: 'Automatic · date',
+      waterResistance: '100 m',
+      powerReserve: '70 hours',
+    },
+  },
+  {
+    slug: 'black-gold-anti-magnetic',
+    brand: 'Rolex',
+    name: 'Black Gold Anti-Magnetic',
+    ref: 'RX-002',
+    material: 'Black PVD Steel & 18k Gold',
+    dialColor: 'Black',
+    finish: 'Polished black',
+    materialGroup: 'Gold & steel',
+    price: 7_900,
+    image: '/images/shop/rolex/black-gold-anti-magnetic.webp',
+    detailImage: '/images/shop/rolex/black-gold-anti-magnetic-detail.webp',
+    tagline: 'A black case with a current of gold.',
+    description:
+      'A black-coated case and bracelet with yellow gold hands, markers and crown. The lightning-bolt seconds hand signals its anti-magnetic construction.',
+    highlights: [
+      'Anti-magnetic movement',
+      'Black case with 18k gold details',
+      'Lightning-bolt seconds hand',
+    ],
+    chapters: [
+      {
+        title: 'The dial',
+        body: 'A black dial carries yellow gold baton markers and hands, with a lightning-bolt seconds hand. The gold is the only colour, so the watch reads as black from across the room.',
+      },
+      {
+        title: 'The movement',
+        body: 'The calibre is shielded against magnetic fields, with an anti-magnetic escapement. It is built for laboratories and workshops as much as for evenings.',
+      },
+      {
+        title: 'The case',
+        body: 'A 40 mm black PVD steel case with an 18k gold crown, on a matching bracelet. Water resistant to 100 metres.',
+      },
+    ],
+    specs: {
+      case: '40 mm · black PVD steel & 18k gold',
+      movement: 'Automatic · anti-magnetic',
+      waterResistance: '100 m',
+      powerReserve: '50 hours',
+    },
+  },
+  {
+    slug: 'rose-gold-black-dial-leather',
+    brand: 'AURUM',
+    name: 'Rose Gold Black-Dial Leather',
+    ref: 'AU-002',
+    material: '18k Rose Gold',
+    dialColor: 'Black',
+    finish: 'Polished rose gold',
+    materialGroup: 'Solid gold',
+    price: 8_400,
+    image: '/images/collection/rose-gold-leather.webp',
+    detailImage: '/images/collection/rose-gold-leather-detail.webp',
+    tagline: 'Warm gold against dark leather.',
+    description:
+      'A rose gold case with a black dial and a silver arc, finished with a brown leather strap. Rose gold hands and markers pick up the case.',
+    highlights: ['18k rose gold case', 'Black dial with a silver arc', 'Brown calfskin strap'],
+    chapters: [
+      {
+        title: 'The dial',
+        body: 'A black dial is crossed by a silver arc, with rose gold hands and baton markers. The date is left out, keeping the face symmetrical and calm.',
+      },
+      {
+        title: 'The movement',
+        body: 'A hand-wound calibre decorated with Geneva stripes and blued screws. It is designed to be wound each morning, like a small ritual.',
+      },
+      {
+        title: 'The case',
+        body: 'A 40 mm case in 18k rose gold, paired with a brown calfskin strap and a gold pin buckle. Water resistant to 30 metres.',
+      },
+    ],
+    specs: {
+      case: '40 mm · 18k rose gold',
+      movement: 'Hand-wound',
+      waterResistance: '30 m',
+      powerReserve: '60 hours',
+    },
+  },
+  {
+    slug: 'diamond-steel-date',
+    brand: 'Rolex',
+    name: 'Diamond-Set Steel Date',
+    ref: 'RX-004',
+    material: 'Diamond-Set Steel',
+    dialColor: 'Silver',
+    finish: 'Diamond-set, polished',
+    materialGroup: 'Diamond-set',
+    price: 38_500,
+    image: '/images/shop/rolex/diamond-steel-date.webp',
+    detailImage: '/images/shop/rolex/diamond-steel-date-detail.webp',
+    tagline: 'Brilliance without noise.',
+    description:
+      'A steel case and bracelet paved with brilliant-cut diamonds around a silver diamond dial. Black baton hands and markers keep the time easy to read against the stones.',
+    highlights: [
+      'Full diamond-set case and bracelet',
+      'Silver diamond dial',
+      'Black baton hands and date aperture',
+    ],
+    chapters: [
+      {
+        title: 'The dial',
+        body: 'A silver dial is fully paved with diamonds, leaving only the black batons and hands to mark the time. The date sits under a steel-framed aperture at three o’clock.',
+      },
+      {
+        title: 'The stones',
+        body: 'Diamonds are set across the bezel, lugs and bracelet in a continuous field. The setting is kept low so the watch can still be worn every day.',
+      },
+      {
+        title: 'The case',
+        body: 'A 36 mm steel case, diamond-set by hand and polished to a mirror finish. Water resistant to 100 metres.',
+      },
+    ],
+    specs: {
+      case: '36 mm · diamond-set steel',
+      movement: 'Automatic · date',
+      waterResistance: '100 m',
+      powerReserve: '55 hours',
+    },
+  },
+  {
+    slug: 'black-digital-smartwatch',
+    brand: 'AURUM',
+    name: 'Black Digital Smartwatch',
+    ref: 'AU-004',
+    material: 'Black Ceramic & Steel',
+    dialColor: 'Black digital',
+    finish: 'Matte black',
+    materialGroup: 'Steel & ceramic',
+    price: 4_900,
+    image: '/images/collection/black-digital.webp',
+    detailImage: '/images/collection/black-digital-detail.webp',
+    tagline: 'Time, measured quietly.',
+    description:
+      'A black digital watch with a graphic dial and two crowns, worn on a black rubber strap. The display shows the time, date, day and a power reserve reading.',
+    highlights: [
+      'Digital display with day and date',
+      'Black ceramic case and rubber strap',
+      'Power reserve indicator',
+    ],
+    chapters: [
+      {
+        title: 'The display',
+        body: 'A graphic digital dial shows the time, day and date, with a small power reserve reading at nine. The layout keeps the information legible without turning into a dashboard.',
+      },
+      {
+        title: 'The module',
+        body: 'A low-power digital quartz module, sealed against dust and moisture. It is designed to be left alone for days at a time.',
+      },
+      {
+        title: 'The case',
+        body: 'A 42 mm black ceramic and steel case with two crowns, on a black rubber strap. Water resistant to 50 metres.',
+      },
+    ],
+    specs: {
+      case: '42 mm · black ceramic & steel',
+      movement: 'Digital quartz',
+      waterResistance: '50 m',
+      powerReserve: '10 days',
     },
   },
 ]
 
-/** Highest price first, for any page that lists the catalogue. */
+/** Highest price first, for any page that lists the catalogue by price. */
 export const watchesByPrice: Watch[] = [...watches].sort((a, b) => b.price - a.price)
+
+/** Brands present in the catalogue, AURUM first. */
+export const brands: string[] = [...new Set(watches.map((watch) => watch.brand))].sort((a, b) => {
+  if (a === 'AURUM') return -1
+  if (b === 'AURUM') return 1
+  return a.localeCompare(b)
+})
+
+/** Materials present in the catalogue, in featured order. */
+export const materials: string[] = [...new Set(watches.map((watch) => watch.material))]
+
+/** The cheapest piece in the catalogue — the hero's "starting from" figure. */
+export const startingPrice: number = Math.min(...watches.map((watch) => watch.price))
 
 export function getWatch(slug: string | undefined): Watch | undefined {
   return watches.find((watch) => watch.slug === slug)
 }
 
+/** Discount percentage, rounded. Zero when there is no valid original price. */
+export function discountPercent(watch: Watch): number {
+  if (!watch.originalPrice || watch.originalPrice <= watch.price) return 0
+  return Math.round((1 - watch.price / watch.originalPrice) * 100)
+}
+
+/** An offer is live while it has an original price and its end date is ahead. */
+export function isOnOffer(watch: Watch, now = Date.now()): boolean {
+  if (!watch.originalPrice || watch.originalPrice <= watch.price) return false
+  if (!watch.saleEndsAt) return true
+  return new Date(`${watch.saleEndsAt}T23:59:59`).getTime() >= now
+}
+
 const priceFormat = new Intl.NumberFormat('en-US')
+const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
 export function formatPrice(price: number): string {
   return `CHF ${priceFormat.format(price)}`
+}
+
+export function formatSaleEnd(isoDate: string): string {
+  return dateFormat.format(new Date(`${isoDate}T12:00:00`))
 }

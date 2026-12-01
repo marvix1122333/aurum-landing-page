@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Link } from 'react-router'
-import { formatPrice, type Watch } from '../../data/watches'
+import { formatPrice, isOnOffer, type Watch } from '../../data/watches'
 import { collectionCard, collectionPhoto, fadeUp } from '../../lib/motion'
+import { OfferBadge } from './OfferBadge'
 
 type WatchCardProps = {
   watch: Watch
@@ -67,13 +68,14 @@ export function WatchCard({
         >
           <img
             src={watch.image}
-            alt={`${watch.name} in ${watch.finish}`}
+            alt={`${watch.name} in ${watch.material} with a ${watch.dialColor.toLowerCase()} dial`}
             width={1200}
             height={1500}
             loading="lazy"
             draggable={false}
             className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
+          <OfferBadge watch={watch} className="absolute top-4 left-4 z-10" />
         </motion.div>
 
         <div className="px-[clamp(1.5rem,3.76vw,4.0625rem)] pt-[clamp(1.25rem,1.97vw,2.125rem)] pb-[clamp(2rem,3.42vw,3.6875rem)]">
@@ -85,17 +87,25 @@ export function WatchCard({
               {watch.name}
             </Link>
           </h3>
-          <p className="mt-[clamp(0.75rem,1.22vw,1.3125rem)] font-body text-[clamp(0.6875rem,0.76vw,0.8125rem)] tracking-[0.26em] whitespace-nowrap text-ink-muted uppercase">
-            REF. {watch.ref} · {watch.finish}
+          <p className="mt-[clamp(0.75rem,1.22vw,1.3125rem)] font-body text-[clamp(0.6875rem,0.76vw,0.8125rem)] leading-relaxed tracking-[0.2em] text-ink-muted uppercase">
+            REF. {watch.ref}
           </p>
-          <p className="mt-[clamp(1rem,1.77vw,1.9rem)] font-serif text-[clamp(1.375rem,2.1vw,2.27rem)] leading-none tracking-[0.06em] text-gold oldstyle-nums">
-            <span className="relative inline-block">
+          <p className="mt-1 font-body text-[clamp(0.625rem,0.7vw,0.75rem)] tracking-[0.16em] text-ink-muted/80 uppercase">
+            {watch.material}
+          </p>
+          <p className="mt-[clamp(1rem,1.77vw,1.9rem)] flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-[clamp(1.375rem,2.1vw,2.27rem)] leading-none tracking-[0.06em] oldstyle-nums">
+            <span className="relative inline-block text-gold">
               {formatPrice(watch.price)}
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
               />
             </span>
+            {isOnOffer(watch) && watch.originalPrice && (
+              <s className="font-body text-[clamp(0.6875rem,0.8vw,0.8125rem)] tracking-[0.08em] text-ink-muted/60">
+                {formatPrice(watch.originalPrice)}
+              </s>
+            )}
           </p>
         </div>
       </div>

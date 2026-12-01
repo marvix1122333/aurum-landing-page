@@ -20,7 +20,12 @@ const outDir = process.env.AUDIT_OUT ?? path.join(os.tmpdir(), 'aurum-shots')
 const widths = [320, 375, 414, 768, 1024, 1280, 1440, 1920]
 const pages = [
   { name: 'home', path: '/' },
-  { name: 'watch', path: '/watch/tourbillon' },
+  { name: 'collection', path: '/collection' },
+  {
+    name: 'collection-filter',
+    path: '/collection?brand=Rolex&material=Diamond-set&price=20k-40k&sort=discount',
+  },
+  { name: 'watch', path: '/watch/rose-gold-black-dial-minimalist' },
 ]
 
 await mkdir(outDir, { recursive: true })

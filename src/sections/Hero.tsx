@@ -22,6 +22,7 @@ import {
   watchFloat,
 } from '../lib/motion'
 import { WatchFace } from '../components/watch/WatchFace'
+import { startingPrice } from '../data/watches'
 
 const headline = [
   { text: 'Precision', outlined: false },
@@ -29,7 +30,7 @@ const headline = [
   { text: 'Time', outlined: false },
 ]
 
-const PRICE = 8400
+const PRICE = startingPrice
 
 export function Hero() {
   const reduceMotion = useReducedMotion()

@@ -5,7 +5,8 @@ import { EnquiryDialog } from '../components/product/EnquiryDialog'
 import { RelatedPieces } from '../components/product/RelatedPieces'
 import { WatchGallery } from '../components/product/WatchGallery'
 import { WishlistButton } from '../components/product/WishlistButton'
-import { formatPrice, getWatch } from '../data/watches'
+import { OfferBadge } from '../components/ui/OfferBadge'
+import { formatPrice, formatSaleEnd, getWatch, isOnOffer } from '../data/watches'
 import { easeOut } from '../lib/motion'
 import { NotFound } from './NotFound'
 
@@ -16,9 +17,11 @@ export function WatchPage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const [chapter, setChapter] = useState(0)
   const reduceMotion = useReducedMotion()
-  const closeEnquiry = useCallback(() => setEnquiryOpen(false), [])
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), [setEnquiryOpen])
 
   if (!watch) return <NotFound />
+
+  const onOffer = isOnOffer(watch)
 
   const specs = [
     { label: 'Case', value: watch.specs.case },
@@ -72,13 +75,31 @@ export function WatchPage() {
                 {watch.tagline}
               </p>
 
-              <div className="mt-[clamp(1.25rem,2vw,1.75rem)] flex flex-wrap items-baseline justify-between gap-4 border-y border-border py-4">
-                <p className="font-body text-[0.75rem] tracking-[0.26em] text-ink-muted uppercase">
-                  REF. {watch.ref} · {watch.finish}
-                </p>
-                <p className="font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] leading-none tracking-[0.05em] text-gold oldstyle-nums">
-                  {formatPrice(watch.price)}
-                </p>
+              <div className="mt-[clamp(1.25rem,2vw,1.75rem)] border-y border-border py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <p className="font-body text-[0.75rem] tracking-[0.22em] text-ink-muted uppercase">
+                    REF. {watch.ref} · {watch.material}
+                  </p>
+                  <p className="flex flex-wrap items-baseline gap-3">
+                    <span className="font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] leading-none tracking-[0.05em] text-gold oldstyle-nums">
+                      {formatPrice(watch.price)}
+                    </span>
+                    {onOffer && watch.originalPrice && (
+                      <s className="font-body text-[0.8125rem] tracking-[0.08em] text-ink-muted/60">
+                        {formatPrice(watch.originalPrice)}
+                      </s>
+                    )}
+                  </p>
+                </div>
+
+                {onOffer && watch.saleEndsAt && (
+                  <p className="mt-4 flex flex-wrap items-center gap-3">
+                    <OfferBadge watch={watch} />
+                    <span className="font-body text-[0.625rem] tracking-[0.18em] text-ink-muted uppercase">
+                      Offer ends {formatSaleEnd(watch.saleEndsAt)}
+                    </span>
+                  </p>
+                )}
               </div>
 
               <p className="mt-[clamp(1.25rem,2vw,1.75rem)] max-w-[46ch] font-body text-[clamp(0.9375rem,1.05vw,1.0625rem)] leading-relaxed text-ink-muted">
@@ -207,7 +228,7 @@ export function WatchPage() {
                     {watch.chapters[chapter].body}
                   </p>
                   <p className="mt-8 font-body text-[0.625rem] tracking-[0.22em] text-gold uppercase">
-                    {watch.ref} · {watch.finish} · {watch.specs.case}
+                    {watch.ref} · {watch.material} · {watch.specs.case}
                   </p>
                 </motion.div>
               </AnimatePresence>

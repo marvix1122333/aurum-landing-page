@@ -1,27 +1,30 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router'
-import { formatPrice, type Watch } from '../../data/watches'
+import { formatPrice, isOnOffer, type Watch } from '../../data/watches'
 import { fadeUp } from '../../lib/motion'
+import { OfferBadge } from './OfferBadge'
 
 /**
- * Card for the 2026 collection grid: a full-bleed photograph, the piece's
- * name, reference and price, then a quiet outlined CTA that fills gold when
- * the card is hovered.
+ * Card for the collection grid: a full-bleed photograph, the brand, the
+ * piece's name, reference and price, then a quiet outlined CTA that fills gold
+ * when the card is hovered.
  *
  * The name is the stretched link, so the photograph and the text open the
  * product page. The CTA is a sibling link with a higher z-index.
  */
 export function CatalogueCard({ watch }: { watch: Watch }) {
+  const onOffer = isOnOffer(watch)
+
   return (
     <motion.article
       variants={fadeUp}
       data-card
       className="group relative flex h-full flex-col border border-border bg-background-alt transition-[transform,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-gold/70 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="relative aspect-[8/7] overflow-hidden bg-surface-card">
+      <div className="relative aspect-[4/5] overflow-hidden bg-surface-card">
         <img
           src={watch.image}
-          alt={`${watch.name} in ${watch.finish}`}
+          alt={`${watch.name} in ${watch.material} with a ${watch.dialColor.toLowerCase()} dial`}
           width={1200}
           height={1500}
           loading="lazy"
@@ -32,10 +35,15 @@ export function CatalogueCard({ watch }: { watch: Watch }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
+        <OfferBadge watch={watch} className="absolute top-4 left-4 z-10" />
       </div>
 
       <div className="flex flex-1 flex-col px-[clamp(1.5rem,3.76vw,4.0625rem)] pt-[clamp(1.25rem,2.4vw,2.5rem)] pb-[clamp(1.5rem,2.8vw,2.75rem)]">
-        <h3 className="font-serif text-[clamp(1.5rem,1.75vw,1.875rem)] leading-[1.1] font-medium tracking-[0.08em] text-ink">
+        <p className="font-body text-[0.625rem] tracking-[0.26em] text-gold uppercase">
+          {watch.brand}
+        </p>
+
+        <h3 className="mt-2 font-serif text-[clamp(1.5rem,1.75vw,1.875rem)] leading-[1.1] font-medium tracking-[0.08em] text-ink">
           <Link
             to={`/watch/${watch.slug}`}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -45,27 +53,39 @@ export function CatalogueCard({ watch }: { watch: Watch }) {
         </h3>
 
         <p className="mt-[clamp(0.5rem,0.9vw,0.875rem)] font-body text-[clamp(0.6875rem,0.72vw,0.75rem)] tracking-[0.24em] text-ink-muted uppercase">
-          REF. {watch.ref} · {watch.finish}
+          REF. {watch.ref}
+        </p>
+        <p className="mt-1 font-body text-[clamp(0.625rem,0.66vw,0.6875rem)] tracking-[0.18em] text-ink-muted/80 uppercase">
+          {watch.material}
         </p>
 
-        <p className="mt-[clamp(1rem,1.6vw,1.5rem)] font-serif text-[clamp(1.375rem,1.75vw,1.875rem)] leading-none tracking-[0.05em] text-gold oldstyle-nums">
-          {formatPrice(watch.price)}
+        <p className="mt-[clamp(1rem,1.6vw,1.5rem)] flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif leading-none tracking-[0.05em] oldstyle-nums">
+          <span className="text-[clamp(1.375rem,1.75vw,1.875rem)] text-gold">
+            {formatPrice(watch.price)}
+          </span>
+          {onOffer && watch.originalPrice && (
+            <s className="font-body text-[clamp(0.6875rem,0.8vw,0.8125rem)] tracking-[0.08em] text-ink-muted/65">
+              {formatPrice(watch.originalPrice)}
+            </s>
+          )}
         </p>
 
-        <Link
-          to={`/watch/${watch.slug}`}
-          className="relative z-10 mt-[clamp(1.5rem,2.6vw,2.25rem)] inline-flex h-[clamp(3rem,3.7vw,4rem)] items-center justify-center gap-3 border border-gold/55 font-body text-[clamp(0.6875rem,0.76vw,0.8125rem)] tracking-[0.24em] text-gold uppercase transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-        >
-          View piece
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
+        <div className="mt-auto pt-[clamp(1.5rem,2.6vw,2.25rem)]">
+          <Link
+            to={`/watch/${watch.slug}`}
+            className="relative z-10 flex h-[clamp(3rem,3.7vw,4rem)] items-center justify-center gap-3 border border-gold/55 font-body text-[clamp(0.6875rem,0.76vw,0.8125rem)] tracking-[0.24em] text-gold uppercase transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
-          </svg>
-        </Link>
+            View piece
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
+            >
+              <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
+          </Link>
+        </div>
       </div>
     </motion.article>
   )

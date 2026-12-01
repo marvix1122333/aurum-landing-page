@@ -17,7 +17,7 @@ export function WatchGallery({ watch }: { watch: Watch }) {
     {
       src: watch.image,
       label: 'Full view',
-      alt: `${watch.name} in ${watch.finish}, full view`,
+      alt: `${watch.name} in ${watch.material}, full view`,
     },
     {
       src: watch.detailImage,
@@ -130,7 +130,7 @@ export function WatchGallery({ watch }: { watch: Watch }) {
         </button>
 
         <p className="pointer-events-none absolute top-5 left-5 border border-border/80 bg-background/55 px-3 py-2 font-body text-[0.625rem] tracking-[0.24em] text-ink uppercase backdrop-blur-sm">
-          {watch.ref} · {watch.finish}
+          {watch.ref} · {watch.material}
         </p>
 
         <p className="pointer-events-none absolute right-5 bottom-5 flex items-center gap-2 font-body text-[0.625rem] tracking-[0.2em] text-ink-muted uppercase">

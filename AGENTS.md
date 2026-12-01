@@ -9,7 +9,7 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - `npm run dev` — start the Vite dev server
 - `npm run build` — typecheck with `tsc -b`, then build for production
 - `npm run lint` — run oxlint
-- `npm run audit:responsive` — with the dev server on port 5173, load `/` and `/watch/tourbillon` at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
+- `npm run audit:responsive` — with the dev server on port 5173, load `/`, `/collection` (plain and filtered) and a product page at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
 
 ## Structure
 
@@ -19,6 +19,8 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, image, detail image, tagline, description, highlights, chapters, specs)
 - `src/pages/` — routed pages (Home, CollectionPage, WatchPage, NotFound)
 - `src/components/product/` — product gallery, enquiry dialog, wishlist and related pieces
+- `src/components/collection/` — sticky filter controls and the mobile filter bottom sheet
+- `src/lib/collectionFilters.ts` — filter/sort model, URL query sync and the `useCollectionFilters` hook
 - `src/components/layout/Header.tsx` — header and the mobile off-canvas drawer (focus trap, scroll lock, Escape/backdrop/route close)
 - `scripts/responsive-audit.mjs` — Playwright overflow audit used by `npm run audit:responsive`
 - `src/components/layout/SmoothScroll.tsx` — Lenis setup (root instance, `autoRaf`, smooth wheel, anchors)

@@ -46,10 +46,13 @@ export function Footer() {
 
           <FooterColumn
             title="Collection"
-            links={[...watchesByPrice].reverse().map((watch) => ({
-              label: watch.name,
-              to: `/watch/${watch.slug}`,
-            }))}
+            links={[
+              ...watchesByPrice.slice(0, 4).map((watch) => ({
+                label: watch.name,
+                to: `/watch/${watch.slug}`,
+              })),
+              { label: 'View all pieces', to: '/collection' },
+            ]}
           />
           <FooterColumn title="Maison" links={maison} />
           <FooterColumn title="Contact" links={contact} />

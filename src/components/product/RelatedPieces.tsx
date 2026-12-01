@@ -6,7 +6,7 @@ import { collectionStagger, viewportOnce } from '../../lib/motion'
 /** The other three pieces, ordered the same way as the catalogue. */
 export function RelatedPieces({ watch }: { watch: Watch }) {
   const reduceMotion = useReducedMotion()
-  const related = watchesByPrice.filter((piece) => piece.slug !== watch.slug)
+  const related = watchesByPrice.filter((piece) => piece.slug !== watch.slug).slice(0, 3)
 
   return (
     <section
@@ -37,7 +37,7 @@ export function RelatedPieces({ watch }: { watch: Watch }) {
             <WatchCard
               key={piece.slug}
               watch={piece}
-              number={String(watchesByPrice.indexOf(piece) + 1).padStart(2, '0')}
+              number={String(related.indexOf(piece) + 1).padStart(2, '0')}
               variant="grid"
             />
           ))}

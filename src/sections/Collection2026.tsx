@@ -2,28 +2,36 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { CatalogueCard } from '../components/ui/CatalogueCard'
-import { watches, watchesByPrice } from '../data/watches'
+import { materialGroups, watches } from '../data/watches'
 import { eyebrowText, fadeUp, lineGrow, staggerContainer } from '../lib/motion'
 
-const finishes = ['All', ...new Set(watches.map((watch) => watch.finish))]
+/** Four pieces, one per material family, so every tab has something to show. */
+const featured = watches.filter((watch) =>
+  [
+    'rose-gold-black-dial-minimalist',
+    'diamond-gold-roman-date',
+    'black-ceramic-diver',
+    'black-gold-anti-magnetic',
+  ].includes(watch.slug),
+)
+
+const groups = ['All', ...materialGroups]
 
 /**
- * "2026 Collection" — the catalogue as an editorial grid. The tabs filter by
- * case metal; the last cell is a link through to the full collection.
+ * "2026 Collection" — four featured pieces as an editorial grid. The tabs
+ * filter by material family; the last cell is a link through to the full
+ * catalogue.
  *
  * The grid reflows as pieces are filtered, and the closing tile widens to
  * finish the row so the section never ends on a ragged edge.
  */
 export function Collection2026() {
-  const [finish, setFinish] = useState('All')
+  const [group, setGroup] = useState('All')
   const reduceMotion = useReducedMotion()
 
   const pieces = useMemo(
-    () =>
-      finish === 'All'
-        ? watchesByPrice
-        : watchesByPrice.filter((watch) => watch.finish === finish),
-    [finish],
+    () => (group === 'All' ? featured : featured.filter((watch) => watch.materialGroup === group)),
+    [group],
   )
 
   /* 4 pieces → tile spans 2; 2 pieces → 1; 1 piece → 2. */
@@ -67,28 +75,28 @@ export function Collection2026() {
 
           <div
             role="tablist"
-            aria-label="Filter the collection by case metal"
+            aria-label="Filter the collection by material"
             onKeyDown={(event) => {
               if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
               event.preventDefault()
 
-              const index = finishes.indexOf(finish)
+              const index = groups.indexOf(group)
               let next = index
-              if (event.key === 'ArrowRight') next = (index + 1) % finishes.length
-              if (event.key === 'ArrowLeft') next = (index - 1 + finishes.length) % finishes.length
+              if (event.key === 'ArrowRight') next = (index + 1) % groups.length
+              if (event.key === 'ArrowLeft') next = (index - 1 + groups.length) % groups.length
               if (event.key === 'Home') next = 0
-              if (event.key === 'End') next = finishes.length - 1
+              if (event.key === 'End') next = groups.length - 1
 
-              setFinish(finishes[next])
+              setGroup(groups[next])
               document
-                .getElementById(`finish-${finishes[next].toLowerCase().replace(/\s+/g, '-')}`)
+                .getElementById(`material-${groups[next].toLowerCase().replace(/\s+/g, '-')}`)
                 ?.focus()
             }}
             className="-mb-px flex max-w-full gap-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {finishes.map((option) => {
-              const active = option === finish
-              const optionId = `finish-${option.toLowerCase().replace(/\s+/g, '-')}`
+            {groups.map((option) => {
+              const active = option === group
+              const optionId = `material-${option.toLowerCase().replace(/\s+/g, '-')}`
               return (
                 <button
                   key={option}
@@ -98,7 +106,7 @@ export function Collection2026() {
                   aria-selected={active}
                   aria-controls="editions-panel"
                   tabIndex={active ? 0 : -1}
-                  onClick={() => setFinish(option)}
+                  onClick={() => setGroup(option)}
                   className={`flex min-h-11 shrink-0 items-center border px-[clamp(0.375rem,1.9vw,2rem)] py-[clamp(0.75rem,1.4vw,1.25rem)] font-body text-[clamp(0.625rem,0.76vw,0.8125rem)] tracking-[clamp(0.08em,0.2vw,0.2em)] whitespace-nowrap uppercase transition-colors duration-300 ${
                     active
                       ? 'border-gold/55 bg-glow-darker/40 text-ink'
@@ -113,10 +121,10 @@ export function Collection2026() {
         </div>
 
         <motion.div
-          key={finish}
+          key={group}
           id="editions-panel"
           role="tabpanel"
-          aria-labelledby={`finish-${finish.toLowerCase().replace(/\s+/g, '-')}`}
+          aria-labelledby={`material-${group.toLowerCase().replace(/\s+/g, '-')}`}
           variants={staggerContainer}
           initial={reduceMotion ? 'visible' : 'hidden'}
           animate="visible"
@@ -157,8 +165,7 @@ export function Collection2026() {
                 </svg>
               </p>
               <p className="relative mt-5 max-w-[34ch] font-body text-[clamp(0.875rem,0.95vw,0.9375rem)] leading-relaxed text-ink-muted">
-                Every AURUM piece, from the regulator to the perpetual calendar — with the
-                movements, cases and finishes behind each one.
+                The full catalogue — both houses, every material, and what is currently on offer.
               </p>
             </Link>
           </motion.div>
