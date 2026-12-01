@@ -2,21 +2,25 @@
 
 ## Overview
 
-Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4, Framer Motion, and Lenis. The hero, specifications ticker and collection row are built; React Router provides `/`, `/collection`, `/watch/:slug` and a 404.
+Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4, Framer Motion, and Lenis. The home page runs hero → ticker → collection row → 2026 grid → craftsmanship → technical stats → quote; React Router provides `/`, `/collection`, `/watch/:slug` and a 404.
 
 ## Commands
 
 - `npm run dev` — start the Vite dev server
 - `npm run build` — typecheck with `tsc -b`, then build for production
 - `npm run lint` — run oxlint
+- `npm run audit:responsive` — with the dev server on port 5173, load `/` and `/watch/tourbillon` at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
 
 ## Structure
 
 - `src/App.tsx` — router: `/` (home), `/collection`, `/watch/:slug`, `*` (404), all inside `SmoothScroll`
 - `src/components/layout/Layout.tsx` — shared shell (Header, `<Outlet />`, Footer); resets Lenis to the top on navigation and fades each page in
-- `src/components/layout/Footer.tsx` — footer placeholder, mounted by the Layout
-- `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, image, description, specs)
+- `src/components/layout/Footer.tsx` — footer with catalogue, maison and contact columns
+- `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, image, detail image, tagline, description, highlights, chapters, specs)
 - `src/pages/` — routed pages (Home, CollectionPage, WatchPage, NotFound)
+- `src/components/product/` — product gallery, enquiry dialog, wishlist and related pieces
+- `src/components/layout/Header.tsx` — header and the mobile off-canvas drawer (focus trap, scroll lock, Escape/backdrop/route close)
+- `scripts/responsive-audit.mjs` — Playwright overflow audit used by `npm run audit:responsive`
 - `src/components/layout/SmoothScroll.tsx` — Lenis setup (root instance, `autoRaf`, smooth wheel, anchors)
 - `src/components/ui/` — reusable UI primitives
 - `src/sections/` — landing-page sections
@@ -43,6 +47,7 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - Only edit design values in `src/styles/tokens.css`; never hardcode colors or fonts in components.
 - Use the presets in `src/lib/motion.ts` for animations; add new presets there.
 - Animate transform and opacity only; respect `prefers-reduced-motion`.
+- Responsive: use `dvh`/`svh` (never `vh`), `clamp()` for type and spacing, `aspect-ratio` on images, ≥44px tap targets, `env(safe-area-inset-*)` in fixed overlays, and `overflow-x: clip` on the root. Keep horizontal overflow at zero; verify with `npm run audit:responsive`.
 - Build one section at a time in `src/sections/`; keep components small and reusable.
 - Mobile-first and responsive on every section.
 - Convert every raster image asset (`.png`, `.jpg`, `.jpeg`, `.gif`) to WebP before adding it to the project; never ship unoptimized originals. Target quality ~80 and dimensions at most 2× the largest rendered size. Keep SVGs as SVG.

@@ -1,11 +1,22 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { EnquiryDialog } from '../components/product/EnquiryDialog'
+import { RelatedPieces } from '../components/product/RelatedPieces'
+import { WatchGallery } from '../components/product/WatchGallery'
+import { WishlistButton } from '../components/product/WishlistButton'
 import { formatPrice, getWatch } from '../data/watches'
+import { easeOut } from '../lib/motion'
 import { NotFound } from './NotFound'
 
-/** Product page for one piece. */
+/** Product page for one piece: gallery, enquiry, chapters and related pieces. */
 export function WatchPage() {
   const { slug } = useParams()
   const watch = getWatch(slug)
+  const [enquiryOpen, setEnquiryOpen] = useState(false)
+  const [chapter, setChapter] = useState(0)
+  const reduceMotion = useReducedMotion()
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), [])
 
   if (!watch) return <NotFound />
 
@@ -17,74 +28,197 @@ export function WatchPage() {
   ]
 
   return (
-    <section
-      aria-labelledby="watch-heading"
-      className="bg-background pt-[clamp(2.5rem,4vw,4.5rem)] pb-[clamp(4.5rem,7vw,7.5rem)]"
-    >
-      <div className="container-site">
-        <Link
-          to="/collection"
-          className="group inline-flex items-center gap-3 font-body text-[0.6875rem] tracking-[0.26em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
-        >
-          <span
-            aria-hidden="true"
-            className="h-px w-8 origin-left bg-gold transition-transform duration-300 ease-out group-hover:scale-x-125"
-          />
-          Collection
-        </Link>
-
-        <div className="mt-[clamp(2rem,3.4vw,3.75rem)] grid items-center gap-[clamp(2rem,4.5vw,5rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <div className="relative border border-border bg-surface-card">
-            <img
-              src={watch.image}
-              alt={`${watch.name} in ${watch.finish}`}
-              width={840}
-              height={560}
-              className="aspect-[3/2] w-full object-cover"
-            />
+    <>
+      <section
+        aria-labelledby="watch-heading"
+        className="bg-background pt-[clamp(2rem,4vw,4rem)] pb-[clamp(4rem,7vw,7rem)]"
+      >
+        <div className="container-site">
+          <div className="flex items-center justify-between gap-6">
+            <Link
+              to="/collection"
+              className="group inline-flex min-h-11 items-center gap-3 font-body text-[0.6875rem] tracking-[0.26em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
+            >
+              <span
+                aria-hidden="true"
+                className="h-px w-8 origin-left bg-gold transition-transform duration-300 ease-out group-hover:scale-x-125"
+              />
+              Collection
+            </Link>
+            <p className="hidden font-body text-[0.625rem] tracking-[0.26em] text-ink-muted uppercase sm:block">
+              AURUM · 2026
+            </p>
           </div>
 
-          <div>
-            <p className="flex items-center gap-4 font-body text-[0.6875rem] tracking-[0.26em] text-gold uppercase">
-              <span aria-hidden="true" className="h-px w-10 bg-gold" />
-              {watch.brand} · Swiss made
-            </p>
+          <div className="mt-[clamp(2rem,3.4vw,3.75rem)] grid gap-[clamp(2.5rem,4.5vw,5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
+            <div className="lg:sticky lg:top-8">
+              <WatchGallery watch={watch} />
+            </div>
 
-            <h1
-              id="watch-heading"
-              className="mt-[clamp(1rem,1.6vw,1.5rem)] font-serif text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1.02] font-medium tracking-[0.06em] text-ink"
-            >
-              {watch.name}
-            </h1>
+            <div>
+              <p className="flex items-center gap-4 font-body text-[0.6875rem] tracking-[0.26em] text-gold uppercase">
+                <span aria-hidden="true" className="h-px w-10 bg-gold" />
+                {watch.brand} · Swiss made
+              </p>
 
-            <p className="mt-[clamp(0.75rem,1.2vw,1.125rem)] font-body text-[0.75rem] tracking-[0.26em] text-ink-muted uppercase">
-              REF. {watch.ref} · {watch.finish}
-            </p>
+              <h1
+                id="watch-heading"
+                className="mt-[clamp(1rem,1.6vw,1.5rem)] font-serif text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1.02] font-medium tracking-[0.05em] text-ink"
+              >
+                {watch.name}
+              </h1>
 
-            <p className="mt-[clamp(1.25rem,2vw,2rem)] font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] leading-none tracking-[0.06em] text-gold">
-              {formatPrice(watch.price)}
-            </p>
+              <p className="mt-3 font-serif text-[clamp(1.125rem,1.5vw,1.5rem)] leading-snug text-ink-muted italic">
+                {watch.tagline}
+              </p>
 
-            <p className="mt-[clamp(1.5rem,2.2vw,2.25rem)] max-w-[46ch] font-body text-[clamp(0.9375rem,1.05vw,1.0625rem)] leading-relaxed text-ink-muted">
-              {watch.description}
-            </p>
+              <div className="mt-[clamp(1.25rem,2vw,1.75rem)] flex flex-wrap items-baseline justify-between gap-4 border-y border-border py-4">
+                <p className="font-body text-[0.75rem] tracking-[0.26em] text-ink-muted uppercase">
+                  REF. {watch.ref} · {watch.finish}
+                </p>
+                <p className="font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] leading-none tracking-[0.05em] text-gold oldstyle-nums">
+                  {formatPrice(watch.price)}
+                </p>
+              </div>
 
-            <dl className="mt-[clamp(2rem,3vw,3rem)] border-t border-border">
-              {specs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="flex items-baseline justify-between gap-6 border-b border-border py-[clamp(0.75rem,1.1vw,1rem)]"
+              <p className="mt-[clamp(1.25rem,2vw,1.75rem)] max-w-[46ch] font-body text-[clamp(0.9375rem,1.05vw,1.0625rem)] leading-relaxed text-ink-muted">
+                {watch.description}
+              </p>
+
+              <ul className="mt-[clamp(1.5rem,2.4vw,2rem)] space-y-3">
+                {watch.highlights.map((highlight) => (
+                  <li key={highlight} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.45rem] block h-1.5 w-1.5 shrink-0 rotate-45 bg-gold"
+                    />
+                    <span className="font-body text-[0.875rem] leading-relaxed text-ink">
+                      {highlight}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-[clamp(2rem,3vw,2.75rem)] flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setEnquiryOpen(true)}
+                  style={{ borderRadius: '1.75rem 0 2.25rem 0 / 1.75rem 0 2.5rem 0' }}
+                  className="flex h-14 w-full items-center justify-center gap-3 bg-gold px-6 font-body text-[clamp(0.625rem,0.9vw,0.6875rem)] font-medium tracking-[0.22em] text-ink-on-gold uppercase transition-colors duration-300 hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:flex-1"
                 >
-                  <dt className="font-body text-[0.6875rem] tracking-[0.22em] text-ink-muted uppercase">
-                    {spec.label}
-                  </dt>
-                  <dd className="text-right font-body text-[0.875rem] text-ink">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
+                  Enquire about this piece
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                    <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </button>
+                <WishlistButton watch={watch} />
+              </div>
+
+              <p className="mt-4 font-body text-[0.625rem] tracking-[0.18em] text-ink-muted uppercase">
+                Complimentary insured delivery · Five-year warranty
+              </p>
+
+              <dl className="mt-[clamp(2rem,3vw,3rem)] border-t border-border">
+                {specs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="group flex items-baseline justify-between gap-6 border-b border-border py-[clamp(0.75rem,1.1vw,1rem)] transition-colors duration-300 hover:bg-surface-card/40"
+                  >
+                    <dt className="font-body text-[0.6875rem] tracking-[0.22em] text-ink-muted uppercase">
+                      {spec.label}
+                    </dt>
+                    <dd className="text-right font-body text-[0.875rem] text-ink">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section
+        aria-labelledby="chapters-heading"
+        className="border-t border-border bg-background-alt pt-[clamp(3.5rem,6vw,6rem)] pb-[clamp(4rem,6.5vw,6.5rem)]"
+      >
+        <div className="container-site">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="flex items-center gap-4 font-body text-[0.6875rem] tracking-[0.26em] text-gold uppercase">
+                <span aria-hidden="true" className="h-px w-10 bg-gold" />
+                The making
+              </p>
+              <h2
+                id="chapters-heading"
+                className="mt-4 font-serif text-[clamp(1.875rem,3.2vw,3.25rem)] leading-[1.05] font-medium tracking-[0.04em] text-ink"
+              >
+                Inside the {watch.name}
+              </h2>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label={`Chapters about the ${watch.name}`}
+              className="flex max-w-full gap-[clamp(0.75rem,2.4vw,2.25rem)] overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {watch.chapters.map((item, index) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={chapter === index}
+                  onClick={() => setChapter(index)}
+                  className={`relative flex min-h-11 shrink-0 items-end pb-3 font-body text-[0.6875rem] tracking-[0.2em] whitespace-nowrap uppercase transition-colors duration-300 ${
+                    chapter === index ? 'text-gold' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {item.title}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 -bottom-px h-px origin-left bg-gold transition-transform duration-300 ease-out ${
+                      chapter === index ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-[clamp(2.5rem,4.5vw,4.5rem)] grid gap-[clamp(1.5rem,4vw,4rem)] lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)]">
+            <p
+              aria-hidden="true"
+              className="font-condensed text-[clamp(5rem,9vw,8rem)] leading-[0.8] text-border select-none"
+            >
+              {String(chapter + 1).padStart(2, '0')}
+            </p>
+
+            <div className="relative min-h-[12rem]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={watch.chapters[chapter].title}
+                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.45, ease: easeOut }}
+                >
+                  <h3 className="font-serif text-[clamp(1.5rem,2.2vw,2.25rem)] leading-tight font-medium tracking-[0.04em] text-ink">
+                    {watch.chapters[chapter].title}
+                  </h3>
+                  <p className="mt-5 max-w-[58ch] font-body text-[clamp(0.9375rem,1.05vw,1.0625rem)] leading-[1.9] text-ink-muted">
+                    {watch.chapters[chapter].body}
+                  </p>
+                  <p className="mt-8 font-body text-[0.625rem] tracking-[0.22em] text-gold uppercase">
+                    {watch.ref} · {watch.finish} · {watch.specs.case}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <RelatedPieces watch={watch} />
+
+      <EnquiryDialog watch={watch} open={enquiryOpen} onClose={closeEnquiry} />
+    </>
   )
 }

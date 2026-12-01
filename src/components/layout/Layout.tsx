@@ -7,7 +7,7 @@ import { Footer } from './Footer'
 import { Header } from './Header'
 
 /**
- * Shared page shell: header, routed content and (eventually) the footer.
+ * Shared page shell: header, routed content and footer.
  *
  * Every route mounts through here, so it also owns the two things that must
  * happen on navigation: the Lenis instance jumps to the top immediately, and

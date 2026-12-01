@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Link } from 'react-router'
 import { formatPrice, type Watch } from '../../data/watches'
-import { collectionCard, collectionPhoto } from '../../lib/motion'
+import { collectionCard, collectionPhoto, fadeUp } from '../../lib/motion'
 
 type WatchCardProps = {
   watch: Watch
@@ -38,7 +38,7 @@ export function WatchCard({
   return (
     <motion.article
       data-card
-      variants={collectionCard}
+      variants={variant === 'grid' ? fadeUp : collectionCard}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={() => onHoverChange?.(false)}
       className={`group has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-gold ${
@@ -63,16 +63,16 @@ export function WatchCard({
 
         <motion.div
           variants={collectionPhoto}
-          className="relative aspect-[3/2] overflow-hidden bg-surface-card"
+          className="relative aspect-[5/4] overflow-hidden bg-surface-card"
         >
           <img
             src={watch.image}
             alt={`${watch.name} in ${watch.finish}`}
-            width={840}
-            height={560}
+            width={1200}
+            height={1500}
             loading="lazy"
             draggable={false}
-            className="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </motion.div>
 
