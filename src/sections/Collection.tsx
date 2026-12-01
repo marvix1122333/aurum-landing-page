@@ -19,10 +19,11 @@ import { collectionStagger, eyebrowText, lineGrow, viewportOnce } from '../lib/m
 const CURSOR_SIZE = 72
 
 /**
- * "Our Collection" — a single horizontal row of pieces that runs past the
- * viewport edge. Desktop visitors drag it (with inertia) or use a trackpad's
- * horizontal scroll; touch visitors swipe it natively. Cards lift and dim on
- * hover, and a thin gold progress bar tracks how far along the row they are.
+ * "Our Collection — Limited Edition" — the four most exceptional pieces in a
+ * single horizontal row that runs past the viewport edge. The rest of the
+ * catalogue lives on /collection. Desktop visitors drag it (with inertia) or
+ * use a trackpad's horizontal scroll; touch visitors swipe it natively. Cards
+ * lift and dim on hover, and a thin gold progress bar tracks the row.
  */
 export function Collection() {
   const reduceMotion = useReducedMotion()
@@ -275,7 +276,7 @@ export function Collection() {
           }}
           className="flex w-max items-stretch gap-[clamp(1.25rem,3.24vw,3.5rem)]"
         >
-          {watchesByPrice.map((watch, index) => (
+          {watchesByPrice.slice(0, 4).map((watch, index) => (
             <WatchCard
               key={watch.slug}
               watch={watch}
