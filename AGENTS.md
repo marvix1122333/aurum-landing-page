@@ -10,15 +10,18 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - `npm run build` — typecheck with `tsc -b`, then build for production
 - `npm run lint` — run oxlint
 - `npm run audit:responsive` — with the dev server on port 5173, load `/`, `/collection` (plain and filtered) and a product page at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
+- `npm run images` — rebuild AVIF/WebP variants and the blur manifest from `public/images/**` with sharp; run it after adding or replacing a photograph
 
 ## Structure
 
 - `src/App.tsx` — router: `/` (home), `/collection`, `/watch/:slug`, `*` (404), all inside `SmoothScroll`
 - `src/components/layout/Layout.tsx` — shared shell (Header, `<Outlet />`, Footer); resets Lenis to the top on navigation and fades each page in
 - `src/components/layout/Footer.tsx` — footer with catalogue, maison and contact columns
-- `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, image, detail image, tagline, description, highlights, chapters, specs)
+- `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, original price, image, detail image, tagline, description, highlights, chapters, specs, derived gallery views)
+- `scripts/build-images.mjs` — sharp pipeline behind `npm run images`; writes `public/images/optimized/` and `src/data/imageManifest.ts`
+- `src/data/imageManifest.ts` — generated AVIF/WebP variants and inline blur placeholders (never edit by hand)
 - `src/pages/` — routed pages (Home, CollectionPage, WatchPage, NotFound)
-- `src/components/product/` — product gallery, enquiry dialog, wishlist and related pieces
+- `src/components/product/` — product gallery, fullscreen lightbox, private offer, enquiry dialog, wishlist, share, accordions, recently viewed and the mobile enquiry bar
 - `src/components/collection/` — sticky filter controls and the mobile filter bottom sheet
 - `src/lib/collectionFilters.ts` — filter/sort model, URL query sync and the `useCollectionFilters` hook
 - `src/components/layout/Header.tsx` — header and the mobile off-canvas drawer (focus trap, scroll lock, Escape/backdrop/route close)

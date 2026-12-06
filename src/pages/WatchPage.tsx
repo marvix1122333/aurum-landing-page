@@ -1,22 +1,27 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { EnquiryDialog } from '../components/product/EnquiryDialog'
+import { HairlineAccordion, type AccordionItem } from '../components/product/HairlineAccordion'
+import { OfferPanel } from '../components/product/OfferPanel'
+import { RecentlyViewed } from '../components/product/RecentlyViewed'
 import { RelatedPieces } from '../components/product/RelatedPieces'
+import { ShareButton } from '../components/product/ShareButton'
+import { StickyEnquiryBar } from '../components/product/StickyEnquiryBar'
 import { WatchGallery } from '../components/product/WatchGallery'
 import { WishlistButton } from '../components/product/WishlistButton'
-import { OfferBadge } from '../components/ui/OfferBadge'
-import { formatPrice, formatSaleEnd, getWatch, isOnOffer } from '../data/watches'
+import { formatPrice, getWatch, isOnOffer } from '../data/watches'
 import { easeOut } from '../lib/motion'
 import { NotFound } from './NotFound'
 
-/** Product page for one piece: gallery, enquiry, chapters and related pieces. */
+/** Product page for one piece: gallery, offer, enquiry, chapters and details. */
 export function WatchPage() {
   const { slug } = useParams()
   const watch = getWatch(slug)
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const [chapter, setChapter] = useState(0)
   const reduceMotion = useReducedMotion()
+  const ctaRef = useRef<HTMLDivElement>(null)
   const closeEnquiry = useCallback(() => setEnquiryOpen(false), [setEnquiryOpen])
 
   if (!watch) return <NotFound />
@@ -28,6 +33,66 @@ export function WatchPage() {
     { label: 'Movement', value: watch.specs.movement },
     { label: 'Water resistance', value: watch.specs.waterResistance },
     { label: 'Power reserve', value: watch.specs.powerReserve },
+  ]
+
+  const accordions: AccordionItem[] = [
+    {
+      id: 'details',
+      title: 'Details',
+      content: (
+        <div>
+          <dl>
+            {specs.map((spec) => (
+              <div
+                key={spec.label}
+                className="flex items-baseline justify-between gap-6 border-b border-border/70 py-2.5 first:pt-0"
+              >
+                <dt className="font-body text-[0.625rem] tracking-[0.2em] text-ink-muted uppercase">
+                  {spec.label}
+                </dt>
+                <dd className="text-right font-body text-[0.875rem] text-ink">{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 font-body text-[0.625rem] tracking-[0.18em] text-gold uppercase">
+            REF. {watch.ref} · {watch.finish} · {watch.dialColor} dial
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: 'shipping',
+      title: 'Shipping & returns',
+      content: (
+        <div className="space-y-3">
+          <p>
+            Complimentary insured delivery worldwide, dispatched within two business days. Each
+            piece travels in a signed AURUM case and is handed over by appointment.
+          </p>
+          <p>
+            Returns are accepted within 14 days of delivery, unworn and with the seals intact. A
+            client advisor arranges collection and refund personally.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: 'warranty',
+      title: 'Warranty & care',
+      content: (
+        <div className="space-y-3">
+          <p>
+            Every piece carries a five-year international warranty covering the movement and
+            manufacturing. Servicing is recommended every five to seven years and is carried out by
+            the atelier that assembled it.
+          </p>
+          <p>
+            Keep the watch away from strong magnets, rinse it with fresh water after salt water, and
+            store it in its case. A soft, dry cloth is all the case needs.
+          </p>
+        </div>
+      ),
+    },
   ]
 
   return (
@@ -80,27 +145,15 @@ export function WatchPage() {
                   <p className="font-body text-[0.75rem] tracking-[0.22em] text-ink-muted uppercase">
                     REF. {watch.ref} · {watch.material}
                   </p>
-                  <p className="flex flex-wrap items-baseline gap-3">
-                    <span className="font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] leading-none tracking-[0.05em] text-gold oldstyle-nums">
+                  {!onOffer && (
+                    <p className="font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] leading-none tracking-[0.05em] text-gold oldstyle-nums">
                       {formatPrice(watch.price)}
-                    </span>
-                    {onOffer && watch.originalPrice && (
-                      <s className="font-body text-[0.8125rem] tracking-[0.08em] text-ink-muted/60">
-                        {formatPrice(watch.originalPrice)}
-                      </s>
-                    )}
-                  </p>
+                    </p>
+                  )}
                 </div>
-
-                {onOffer && watch.saleEndsAt && (
-                  <p className="mt-4 flex flex-wrap items-center gap-3">
-                    <OfferBadge watch={watch} />
-                    <span className="font-body text-[0.625rem] tracking-[0.18em] text-ink-muted uppercase">
-                      Offer ends {formatSaleEnd(watch.saleEndsAt)}
-                    </span>
-                  </p>
-                )}
               </div>
+
+              <OfferPanel watch={watch} />
 
               <p className="mt-[clamp(1.25rem,2vw,1.75rem)] max-w-[46ch] font-body text-[clamp(0.9375rem,1.05vw,1.0625rem)] leading-relaxed text-ink-muted">
                 {watch.description}
@@ -120,38 +173,32 @@ export function WatchPage() {
                 ))}
               </ul>
 
-              <div className="mt-[clamp(2rem,3vw,2.75rem)] flex flex-col gap-3 sm:flex-row">
+              <div ref={ctaRef} className="mt-[clamp(2rem,3vw,2.75rem)]">
                 <button
                   type="button"
                   onClick={() => setEnquiryOpen(true)}
                   style={{ borderRadius: '1.75rem 0 2.25rem 0 / 1.75rem 0 2.5rem 0' }}
-                  className="flex h-14 w-full items-center justify-center gap-3 bg-gold px-6 font-body text-[clamp(0.625rem,0.9vw,0.6875rem)] font-medium tracking-[0.22em] text-ink-on-gold uppercase transition-colors duration-300 hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:flex-1"
+                  className="flex h-14 w-full items-center justify-center gap-3 bg-gold px-6 font-body text-[clamp(0.625rem,0.9vw,0.6875rem)] font-medium tracking-[0.22em] text-ink-on-gold uppercase transition-colors duration-300 hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   Enquire about this piece
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
                     <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
                   </svg>
                 </button>
-                <WishlistButton watch={watch} />
+
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  <WishlistButton watch={watch} />
+                  <ShareButton />
+                </div>
               </div>
 
               <p className="mt-4 font-body text-[0.625rem] tracking-[0.18em] text-ink-muted uppercase">
                 Complimentary insured delivery · Five-year warranty
               </p>
 
-              <dl className="mt-[clamp(2rem,3vw,3rem)] border-t border-border">
-                {specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="group flex items-baseline justify-between gap-6 border-b border-border py-[clamp(0.75rem,1.1vw,1rem)] transition-colors duration-300 hover:bg-surface-card/40"
-                  >
-                    <dt className="font-body text-[0.6875rem] tracking-[0.22em] text-ink-muted uppercase">
-                      {spec.label}
-                    </dt>
-                    <dd className="text-right font-body text-[0.875rem] text-ink">{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="mt-[clamp(2rem,3vw,3rem)]">
+                <HairlineAccordion items={accordions} />
+              </div>
             </div>
           </div>
         </div>
@@ -237,7 +284,14 @@ export function WatchPage() {
         </div>
       </section>
 
+      <RecentlyViewed key={watch.slug} current={watch} />
       <RelatedPieces watch={watch} />
+
+      <StickyEnquiryBar
+        watch={watch}
+        anchorRef={ctaRef}
+        onEnquire={() => setEnquiryOpen(true)}
+      />
 
       <EnquiryDialog watch={watch} open={enquiryOpen} onClose={closeEnquiry} />
     </>

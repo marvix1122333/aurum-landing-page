@@ -18,6 +18,20 @@ export type WatchChapter = {
   body: string
 }
 
+/** The four gallery views every piece carries. */
+export type ViewLabel = 'Full' | 'Dial' | 'Case' | 'Detail'
+
+export type WatchView = {
+  label: ViewLabel
+  /** Source photograph. The picture component swaps in its optimised variants. */
+  src: string
+  /** object-position inside the frame, as CSS percentages. */
+  position: string
+  /** Extra zoom on top of object-cover, used to derive crops from one photo. */
+  scale: number
+  alt: string
+}
+
 export type Watch = {
   slug: string
   brand: string
@@ -38,14 +52,16 @@ export type Watch = {
   /** Last day of the offer, ISO date. */
   saleEndsAt?: string
   image: string
-  /** Tight crop of the dial, used by the product-page gallery. */
-  detailImage: string
+  /** Tight crop of the dial. Optional: views can be derived from `image`. */
+  detailImage?: string
   /** One-line description used under the name on product pages. */
   tagline: string
   description: string
   highlights: string[]
   chapters: WatchChapter[]
   specs: WatchSpecs
+  /** Full, Dial, Case and Detail — assembled once from the photographs. */
+  views: WatchView[]
 }
 
 /** Material families, cheapest to most precious. */
@@ -62,7 +78,9 @@ export type MaterialGroup = (typeof materialGroups)[number]
  * Curated order — the "Featured" sort and the home page. It deliberately
  * alternates houses, materials and prices instead of running down the range.
  */
-export const watches: Watch[] = [
+type WatchSeed = Omit<Watch, 'views'>
+
+const catalogue: WatchSeed[] = [
   {
     slug: 'rose-gold-black-dial-minimalist',
     brand: 'AURUM',
@@ -432,6 +450,51 @@ export const watches: Watch[] = [
   },
 ]
 
+/**
+ * Derives the four gallery views from what is on disk. Pieces with a separate
+ * detail photograph use it for the Dial and Detail views; pieces with a single
+ * source derive those crops from the same frame by zooming and repositioning.
+ */
+function buildViews(watch: WatchSeed): WatchView[] {
+  const detail = watch.detailImage || watch.image
+
+  return [
+    {
+      label: 'Full',
+      src: watch.image,
+      position: '50% 50%',
+      scale: 1,
+      alt: `${watch.name} in ${watch.material}, full view`,
+    },
+    {
+      label: 'Dial',
+      src: detail,
+      position: '50% 44%',
+      scale: 1.05,
+      alt: `${watch.name}, dial close-up`,
+    },
+    {
+      label: 'Case',
+      src: watch.image,
+      position: '50% 68%',
+      scale: 1.55,
+      alt: `${watch.name}, case and bracelet detail`,
+    },
+    {
+      label: 'Detail',
+      src: detail,
+      position: '52% 38%',
+      scale: 1.45,
+      alt: `${watch.name}, finishing detail`,
+    },
+  ]
+}
+
+export const watches: Watch[] = catalogue.map((watch) => ({
+  ...watch,
+  views: buildViews(watch),
+}))
+
 /** Highest price first, for any page that lists the catalogue by price. */
 export const watchesByPrice: Watch[] = [...watches].sort((a, b) => b.price - a.price)
 
@@ -467,6 +530,7 @@ export function isOnOffer(watch: Watch, now = Date.now()): boolean {
 
 const priceFormat = new Intl.NumberFormat('en-US')
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+const offerDateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' })
 
 export function formatPrice(price: number): string {
   return `CHF ${priceFormat.format(price)}`
@@ -474,4 +538,9 @@ export function formatPrice(price: number): string {
 
 export function formatSaleEnd(isoDate: string): string {
   return dateFormat.format(new Date(`${isoDate}T12:00:00`))
+}
+
+/** "12 December" — the calm date used inside the private offer panel. */
+export function formatOfferEnd(isoDate: string): string {
+  return offerDateFormat.format(new Date(`${isoDate}T12:00:00`))
 }
