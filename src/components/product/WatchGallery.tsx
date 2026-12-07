@@ -7,7 +7,8 @@ import { OfferBadge } from '../ui/OfferBadge'
 import { Picture } from '../ui/Picture'
 import { ImageLightbox } from './ImageLightbox'
 
-const MAIN_SIZES = '(min-width: 1024px) 46vw, 92vw'
+const MAIN_SIZES = '(min-width: 1024px) 88vw, 94vw'
+const ZOOM_SIZES = '(min-width: 1024px) 100vw, 94vw'
 
 /**
  * Product photography. Desktop shows a large frame with a vertical thumbnail
@@ -132,13 +133,13 @@ export function WatchGallery({ watch }: { watch: Watch }) {
                     ref={zoomLayerRef}
                     style={{ transformOrigin: '50% 50%' }}
                     className={`h-full w-full transition-transform duration-500 ease-out motion-reduce:transition-none ${
-                      zoomed ? 'scale-[1.65]' : 'scale-100'
+                      zoomed ? 'scale-[1.4]' : 'scale-100'
                     }`}
                   >
                     <Picture
                       src={views[active].src}
                       alt={views[active].alt}
-                      sizes={MAIN_SIZES}
+                      sizes={zoomed ? ZOOM_SIZES : MAIN_SIZES}
                       position={views[active].position}
                       scale={views[active].scale}
                       priority={active === 0}

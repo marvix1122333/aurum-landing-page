@@ -104,12 +104,6 @@ export const watchFloat: TargetAndTransition = {
   transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
 }
 
-/** Gold sheen that sweeps across the outlined word. */
-export const outlineSheen: TargetAndTransition = {
-  backgroundPosition: ['160% 50%', '-60% 50%'],
-  transition: { duration: 1.5, repeat: Infinity, repeatDelay: 6.5, ease: 'easeInOut' },
-}
-
 /* -------------------------------------------------------------------------- */
 /* Collection                                                                 */
 /* -------------------------------------------------------------------------- */

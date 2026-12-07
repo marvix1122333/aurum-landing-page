@@ -3,20 +3,38 @@ import { useLenis } from 'lenis/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
+import { materialGroups } from '../../data/watches'
 import { easeHero, headerDrop } from '../../lib/motion'
+import { useWishlist } from '../../lib/wishlist'
 
-const navLinks = [
-  { label: 'Collection', to: '/collection' },
+type NavLink = {
+  label: string
+  to: string
+  children?: { label: string; to: string }[]
+}
+
+const collectionChildren: { label: string; to: string }[] = [
+  { label: 'All pieces', to: '/collection' },
+  ...materialGroups.map((group) => ({
+    label: group,
+    to: `/collection?material=${encodeURIComponent(group)}`,
+  })),
+  { label: 'On offer', to: '/collection?offer=1' },
+]
+
+const navLinks: NavLink[] = [
+  { label: 'Collection', to: '/collection', children: collectionChildren },
   { label: 'Craftsmanship', to: '/#craftsmanship' },
   { label: 'Heritage', to: '/#heritage' },
   { label: 'Contact', to: '/#contact' },
+  { label: 'Saved', to: '/wishlist' },
 ]
 
 /**
- * Sticky-free site header. Below 1024px the primary nav collapses into a
- * right-hand off-canvas drawer: focus is trapped inside while it is open,
- * Lenis and body scrolling stop, and Escape, the backdrop or a route change
- * closes it and returns focus to the hamburger.
+ * Fixed site header. Below 1024px the primary nav collapses into a right-hand
+ * off-canvas drawer: focus is trapped inside while it is open, Lenis and body
+ * scrolling stop, and Escape, the backdrop or a route change closes it and
+ * returns focus to the hamburger.
  */
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -26,6 +44,7 @@ export function Header() {
   const wasOpen = useRef(false)
   const reduceMotion = useReducedMotion()
   const lenis = useLenis()
+  const { count: savedCount } = useWishlist()
 
   /* Browser back/forward (or any history navigation) dismisses the drawer. */
   useEffect(() => {
@@ -104,9 +123,9 @@ export function Header() {
       variants={headerDrop}
       initial={reduceMotion ? 'visible' : 'hidden'}
       animate="visible"
-      className="relative z-40 border-b border-border"
+      className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/88 backdrop-blur-xl"
     >
-      <div className="container-site flex h-[clamp(4.5rem,6.94vw,7.5rem)] items-center justify-between">
+      <div className="container-site flex h-[var(--header-height)] items-center justify-between">
         <Link
           to="/"
           className="group flex min-h-11 items-center gap-[clamp(0.5rem,0.64vw,0.7rem)]"
@@ -126,18 +145,72 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-[clamp(1.5rem,5.77vw,6.35rem)] lg:flex"
+          className="hidden items-center gap-[clamp(1.25rem,3.2vw,3.5rem)] lg:flex"
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className="group relative flex min-h-11 items-center py-2 text-[clamp(0.8125rem,0.9vw,1rem)] tracking-[0.16em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
-            >
-              {link.label}
-              <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100" />
-            </Link>
-          ))}
+          {navLinks.map((link) =>
+            link.children ? (
+              <div key={link.label} className="group relative">
+                <Link
+                  to={link.to}
+                  aria-haspopup="true"
+                  className="group/link relative flex min-h-11 items-center gap-2 py-2 text-[clamp(0.8125rem,0.9vw,1rem)] tracking-[0.16em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
+                >
+                  {link.label}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    className="h-2.5 w-2.5 text-gold transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180"
+                  >
+                    <path d="m2 4 4 4 4-4" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                  <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100" />
+                </Link>
+
+                <div className="invisible absolute top-full left-1/2 z-20 w-60 -translate-x-1/2 pt-3 opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="border border-border bg-background-alt/98 p-2 backdrop-blur-xl">
+                    <p className="px-3 py-2 font-body text-[0.5625rem] tracking-[0.28em] text-gold uppercase">
+                      By material
+                    </p>
+                    <ul>
+                      {link.children.map((child) => (
+                        <li key={child.label}>
+                          <Link
+                            to={child.to}
+                            className="flex min-h-10 items-center justify-between gap-3 px-3 font-body text-[0.75rem] tracking-[0.08em] text-ink-muted uppercase transition-colors duration-300 hover:bg-glow-darker/30 hover:text-gold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+                          >
+                            {child.label}
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              className="h-3 w-3 opacity-50"
+                            >
+                              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.2" />
+                            </svg>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={link.label}
+                to={link.to}
+                className="group relative flex min-h-11 items-center py-2 text-[clamp(0.8125rem,0.9vw,1rem)] tracking-[0.16em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
+              >
+                {link.label}
+                {link.label === 'Saved' && savedCount > 0 && (
+                  <span className="ml-2 flex h-4 min-w-4 items-center justify-center bg-gold px-1 font-body text-[0.5rem] font-bold tracking-normal text-ink-on-gold">
+                    {savedCount}
+                  </span>
+                )}
+                <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              </Link>
+            ),
+          )}
         </nav>
 
         <button
@@ -236,7 +309,32 @@ export function Header() {
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         {link.label}
+                        {link.label === 'Saved' && savedCount > 0 && (
+                          <span className="ml-auto flex h-6 min-w-6 items-center justify-center bg-gold px-1.5 font-body text-[0.625rem] font-bold tracking-normal text-ink-on-gold">
+                            {savedCount}
+                          </span>
+                        )}
                       </Link>
+
+                      {link.children && (
+                        <ul className="-mt-1 pb-4 pl-10">
+                          {link.children.map((child) => (
+                            <li key={child.label}>
+                              <Link
+                                to={child.to}
+                                onClick={() => setMenuOpen(false)}
+                                className="flex min-h-10 items-center gap-3 font-body text-[0.6875rem] tracking-[0.16em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="h-px w-3 bg-gold/60"
+                                />
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </motion.div>
                   ))}
                 </nav>

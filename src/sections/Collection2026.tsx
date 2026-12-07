@@ -5,12 +5,13 @@ import { CatalogueCard } from '../components/ui/CatalogueCard'
 import { materialGroups, watches } from '../data/watches'
 import { eyebrowText, fadeUp, lineGrow, staggerContainer } from '../lib/motion'
 
-/** Four pieces, one per material family, so every tab has something to show. */
+/** Five pieces, covering every material family and both houses. */
 const featured = watches.filter((watch) =>
   [
     'rose-gold-black-dial-minimalist',
     'diamond-gold-roman-date',
     'black-ceramic-diver',
+    'rose-gold-black-dial-leather',
     'black-gold-anti-magnetic',
   ].includes(watch.slug),
 )
@@ -18,12 +19,12 @@ const featured = watches.filter((watch) =>
 const groups = ['All', ...materialGroups]
 
 /**
- * "2026 Collection" — four featured pieces as an editorial grid. The tabs
- * filter by material family; the last cell is a link through to the full
- * catalogue.
+ * "2026 Collection" — five featured pieces and a closing index card in a
+ * three-by-two grid. The tabs filter by material family; the last cell links
+ * through to the full catalogue.
  *
- * The grid reflows as pieces are filtered, and the closing tile widens to
- * finish the row so the section never ends on a ragged edge.
+ * The grid reflows as pieces are filtered, and the closing tile widens when a
+ * single piece would otherwise leave the row ragged.
  */
 export function Collection2026() {
   const [group, setGroup] = useState('All')
@@ -131,42 +132,56 @@ export function Collection2026() {
           className="mt-[clamp(2.5rem,7vw,7.5rem)] grid grid-cols-1 gap-[clamp(1.5rem,3.3vw,3.5rem)] sm:grid-cols-2 xl:grid-cols-3"
         >
           {pieces.map((watch) => (
-            <CatalogueCard key={watch.slug} watch={watch} />
+            <CatalogueCard key={watch.slug} watch={watch} compact />
           ))}
 
-          <motion.div variants={fadeUp} className={`sm:col-span-2 ${tileSpan}`}>
+          <motion.div variants={fadeUp} className={`h-full ${tileSpan}`}>
             <Link
               to="/collection"
-              className="group relative flex h-full min-h-[clamp(16rem,26vw,22rem)] flex-col justify-center overflow-hidden border border-border p-[clamp(2rem,4vw,3.5rem)] transition-colors duration-500 hover:border-gold/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-              style={{
-                background:
-                  'linear-gradient(140deg, color-mix(in srgb, var(--glow) 30%, var(--background)) 0%, var(--background-alt) 68%)',
-              }}
+              className="group relative flex h-full min-h-[18rem] flex-col justify-between overflow-hidden border border-border bg-background-alt p-[clamp(1.5rem,2.4vw,2rem)] transition-colors duration-500 hover:border-gold/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--glow) 26%, transparent), transparent 72%)',
+                }}
+              />
               <img
                 src="/icons/watch-glyph.svg"
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-6 bottom-[-18%] w-[62%] max-w-[22rem] opacity-[0.07] transition-opacity duration-500 group-hover:opacity-[0.12]"
+                className="pointer-events-none absolute -right-8 -bottom-10 w-44 max-w-[50%] opacity-[0.06] transition-opacity duration-500 group-hover:opacity-[0.11]"
               />
 
-              <p className="relative font-body text-[0.6875rem] tracking-[0.28em] text-gold uppercase">
-                The full collection
-              </p>
-              <p className="relative mt-4 flex items-center gap-5 font-serif text-[clamp(1.75rem,2.4vw,2.5rem)] leading-none text-ink">
-                Discover more
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 32 16"
-                  fill="none"
-                  className="h-4 w-8 transition-transform duration-500 ease-out group-hover:translate-x-2"
-                >
-                  <path d="M0 8h29M22 1l7 7-7 7" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-              </p>
-              <p className="relative mt-5 max-w-[34ch] font-body text-[clamp(0.875rem,0.95vw,0.9375rem)] leading-relaxed text-ink-muted">
-                The full catalogue — both houses, every material, and what is currently on offer.
-              </p>
+              <div className="relative flex items-start justify-between gap-4">
+                <p className="font-body text-[0.625rem] tracking-[0.28em] text-gold uppercase">
+                  The full catalogue
+                </p>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-ink-on-gold">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                    <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </span>
+              </div>
+
+              <div className="relative mt-12">
+                <p className="font-serif text-[clamp(1.5rem,2vw,2rem)] leading-[1.05] font-medium tracking-[0.04em] text-ink">
+                  Every piece,
+                  <br />
+                  <span className="text-gold">one house.</span>
+                </p>
+                <p className="mt-3 max-w-[28ch] font-body text-[0.8125rem] leading-relaxed text-ink-muted">
+                  Both houses, every material, and what is currently on offer.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-2 border-t border-gold/30 pt-3 font-body text-[0.5625rem] tracking-[0.24em] text-gold uppercase">
+                  {watches.length} references
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-3 w-3">
+                    <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </span>
+              </div>
             </Link>
           </motion.div>
         </motion.div>

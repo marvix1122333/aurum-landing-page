@@ -10,6 +10,7 @@ import { ShareButton } from '../components/product/ShareButton'
 import { StickyEnquiryBar } from '../components/product/StickyEnquiryBar'
 import { WatchGallery } from '../components/product/WatchGallery'
 import { WishlistButton } from '../components/product/WishlistButton'
+import { Picture } from '../components/ui/Picture'
 import { formatPrice, getWatch, isOnOffer } from '../data/watches'
 import { easeOut } from '../lib/motion'
 import { NotFound } from './NotFound'
@@ -27,6 +28,8 @@ export function WatchPage() {
   if (!watch) return <NotFound />
 
   const onOffer = isOnOffer(watch)
+  /* Each chapter gets a different gallery view, so imagery travels with the story. */
+  const chapterView = watch.views[(chapter + 1) % watch.views.length]
 
   const specs = [
     { label: 'Case', value: watch.specs.case },
@@ -119,7 +122,7 @@ export function WatchPage() {
           </div>
 
           <div className="mt-[clamp(2rem,3.4vw,3.75rem)] grid gap-[clamp(2.5rem,4.5vw,5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
-            <div className="lg:sticky lg:top-8">
+            <div className="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
               <WatchGallery watch={watch} />
             </div>
 
@@ -251,13 +254,43 @@ export function WatchPage() {
             </div>
           </div>
 
-          <div className="mt-[clamp(2.5rem,4.5vw,4.5rem)] grid gap-[clamp(1.5rem,4vw,4rem)] lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)]">
-            <p
-              aria-hidden="true"
-              className="font-condensed text-[clamp(5rem,9vw,8rem)] leading-[0.8] text-border select-none"
-            >
-              {String(chapter + 1).padStart(2, '0')}
-            </p>
+          <div className="mt-[clamp(2.5rem,4.5vw,4.5rem)] grid gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-center">
+            <div className="relative">
+              <AnimatePresence mode="wait">
+                <motion.figure
+                  key={`${watch.slug}-${chapter}`}
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.45, ease: easeOut }}
+                  className="relative"
+                >
+                  <Picture
+                    src={chapterView.src}
+                    alt={chapterView.alt}
+                    sizes="(min-width: 1024px) 36vw, 92vw"
+                    position={chapterView.position}
+                    scale={chapterView.scale}
+                    className="aspect-[4/5] w-full border border-border"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 border-t border-border/70 bg-background/75 px-4 py-3 backdrop-blur-sm">
+                    <span className="font-body text-[0.5625rem] tracking-[0.26em] text-gold uppercase">
+                      Plate {String(chapter + 1).padStart(2, '0')}
+                    </span>
+                    <span className="truncate font-body text-[0.5625rem] tracking-[0.2em] text-ink-muted uppercase">
+                      {watch.name}
+                    </span>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-8 -left-3 -z-10 font-condensed text-[clamp(4rem,8vw,6.5rem)] leading-none text-transparent select-none [-webkit-text-stroke:1px_var(--border)]"
+              >
+                {String(chapter + 1).padStart(2, '0')}
+              </span>
+            </div>
 
             <div className="relative min-h-[12rem]">
               <AnimatePresence mode="wait">
@@ -268,7 +301,10 @@ export function WatchPage() {
                   exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.45, ease: easeOut }}
                 >
-                  <h3 className="font-serif text-[clamp(1.5rem,2.2vw,2.25rem)] leading-tight font-medium tracking-[0.04em] text-ink">
+                  <p className="font-body text-[0.5625rem] tracking-[0.28em] text-gold uppercase">
+                    Chapter {String(chapter + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="mt-4 font-serif text-[clamp(1.5rem,2.2vw,2.25rem)] leading-tight font-medium tracking-[0.04em] text-ink">
                     {watch.chapters[chapter].title}
                   </h3>
                   <p className="mt-5 max-w-[58ch] font-body text-[clamp(0.9375rem,1.05vw,1.0625rem)] leading-[1.9] text-ink-muted">

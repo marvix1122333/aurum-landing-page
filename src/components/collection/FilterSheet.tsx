@@ -120,15 +120,15 @@ export function FilterSheet({
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ duration: 0.42, ease: easeHero }}
-            className="absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col border-t border-border bg-background"
+            className="absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col border-t border-gold/30 bg-background-alt"
           >
             <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
               <div className="flex items-baseline gap-3">
                 <h2
                   id="filters-heading"
-                  className="font-heading text-[1.125rem] tracking-[0.06em] text-ink"
+                  className="font-serif text-[1.25rem] tracking-[0.06em] text-ink"
                 >
-                  Filters
+                  Refine
                 </h2>
                 {activeCount > 0 && (
                   <span className="font-body text-[0.625rem] tracking-[0.2em] text-gold uppercase">

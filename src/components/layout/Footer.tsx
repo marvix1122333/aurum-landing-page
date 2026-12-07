@@ -40,7 +40,7 @@ export function Footer() {
             <p className="mt-6 font-serif text-[clamp(1rem,1.2vw,1.25rem)] leading-relaxed text-ink-muted italic">
               Precision Beyond Time
               <br />
-              Since 1887
+              Since 1952
             </p>
           </div>
 

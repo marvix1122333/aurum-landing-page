@@ -20,6 +20,7 @@ export function EnquiryDialog({ watch, open, onClose }: EnquiryDialogProps) {
   const [sent, setSent] = useState(false)
   const nameRef = useRef<HTMLInputElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const successRef = useRef<HTMLButtonElement>(null)
   const lenis = useLenis()
   const reduceMotion = useReducedMotion()
 
@@ -27,6 +28,10 @@ export function EnquiryDialog({ watch, open, onClose }: EnquiryDialogProps) {
     setSent(false)
     onClose()
   }, [onClose])
+
+  useEffect(() => {
+    if (sent) successRef.current?.focus()
+  }, [sent])
 
   useEffect(() => {
     if (!open) return
@@ -126,20 +131,106 @@ export function EnquiryDialog({ watch, open, onClose }: EnquiryDialogProps) {
             </h2>
 
             {sent ? (
-              <div aria-live="polite">
-                <p className="mt-4 font-body text-[0.9375rem] leading-relaxed text-ink-muted">
-                  Your request for the {watch.name} ({watch.ref}) has been received. A client
-                  advisor will write to you within one business day to arrange a private viewing.
+              <motion.div
+                key="success"
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: easeOut }}
+                aria-live="polite"
+                className="mt-4"
+              >
+                <div className="flex items-center gap-5 border-y border-border py-5">
+                  <motion.span
+                    initial={reduceMotion ? false : { scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.5, ease: easeOut }}
+                    className="relative flex h-16 w-16 shrink-0 items-center justify-center text-gold"
+                  >
+                    <motion.svg
+                      aria-hidden="true"
+                      viewBox="0 0 64 64"
+                      fill="none"
+                      className="absolute inset-0 h-full w-full"
+                    >
+                      <motion.circle
+                        cx="32"
+                        cy="32"
+                        r="30"
+                        stroke="currentColor"
+                        strokeWidth="1"
+                        initial={reduceMotion ? false : { pathLength: 0, opacity: 0.4 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ duration: 0.9, ease: easeOut }}
+                      />
+                      <motion.path
+                        d="m20 33 8 8 16-18"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ delay: reduceMotion ? 0 : 0.42, duration: 0.5, ease: easeOut }}
+                      />
+                    </motion.svg>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-3 bg-gold/10"
+                    />
+                  </motion.span>
+
+                  <div>
+                    <p className="font-body text-[0.5625rem] tracking-[0.28em] text-gold uppercase">
+                      Request received
+                    </p>
+                    <p className="mt-1 font-serif text-[clamp(1.125rem,1.6vw,1.375rem)] leading-tight text-ink">
+                      A private advisor will write within one business day.
+                    </p>
+                  </div>
+                </div>
+
+                <dl className="mt-5 divide-y divide-border border-b border-border text-[0.8125rem]">
+                  <div className="flex items-baseline justify-between gap-6 py-2.5">
+                    <dt className="font-body text-[0.5625rem] tracking-[0.22em] text-ink-muted uppercase">
+                      Piece
+                    </dt>
+                    <dd className="text-right font-serif text-[1.0625rem] text-ink">{watch.name}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-6 py-2.5">
+                    <dt className="font-body text-[0.5625rem] tracking-[0.22em] text-ink-muted uppercase">
+                      Reference
+                    </dt>
+                    <dd className="text-right font-body text-[0.75rem] tracking-[0.16em] text-ink uppercase">
+                      {watch.ref}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-6 py-2.5">
+                    <dt className="font-body text-[0.5625rem] tracking-[0.22em] text-ink-muted uppercase">
+                      Guide price
+                    </dt>
+                    <dd className="text-right font-serif text-[1.125rem] text-gold">
+                      {formatPrice(watch.price)}
+                    </dd>
+                  </div>
+                </dl>
+
+                <p className="mt-5 font-body text-[0.875rem] leading-relaxed text-ink-muted">
+                  Nothing has been charged. Reply to the confirmation email with any questions, or
+                  ask your advisor to arrange a boutique or video viewing.
                 </p>
-                <p className="mt-6 font-serif text-xl text-gold">{formatPrice(watch.price)}</p>
+
                 <button
+                  ref={successRef}
                   type="button"
                   onClick={close}
-                  className="mt-8 inline-flex h-12 items-center justify-center border border-gold/60 px-8 font-body text-[0.6875rem] tracking-[0.24em] text-gold uppercase transition-colors hover:bg-gold hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="mt-7 flex h-14 w-full items-center justify-center gap-3 border border-gold/60 px-8 font-body text-[0.6875rem] tracking-[0.24em] text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
-                  Close
+                  Back to the piece
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                    <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
                 </button>
-              </div>
+              </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-6">
                 <p className="font-body text-[0.875rem] leading-relaxed text-ink-muted">

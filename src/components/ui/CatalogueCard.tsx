@@ -9,10 +9,19 @@ import { OfferBadge } from './OfferBadge'
  * piece's name, reference and price, then a quiet outlined CTA that fills gold
  * when the card is hovered.
  *
+ * `compact` shortens the photograph and the copy block for the home page, so
+ * the six-up grid scans at a glance; the catalogue uses the taller card.
+ *
  * The name is the stretched link, so the photograph and the text open the
  * product page. The CTA is a sibling link with a higher z-index.
  */
-export function CatalogueCard({ watch }: { watch: Watch }) {
+export function CatalogueCard({
+  watch,
+  compact = false,
+}: {
+  watch: Watch
+  compact?: boolean
+}) {
   const onOffer = isOnOffer(watch)
 
   return (
@@ -21,7 +30,11 @@ export function CatalogueCard({ watch }: { watch: Watch }) {
       data-card
       className="group relative flex h-full flex-col border border-border bg-background-alt transition-[transform,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-gold/70 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-surface-card">
+      <div
+        className={`relative overflow-hidden bg-surface-card ${
+          compact ? 'aspect-square' : 'aspect-[4/5]'
+        }`}
+      >
         <img
           src={watch.image}
           alt={`${watch.name} in ${watch.material} with a ${watch.dialColor.toLowerCase()} dial`}
@@ -38,12 +51,24 @@ export function CatalogueCard({ watch }: { watch: Watch }) {
         <OfferBadge watch={watch} className="absolute top-4 left-4 z-10" />
       </div>
 
-      <div className="flex flex-1 flex-col px-[clamp(1.5rem,3.76vw,4.0625rem)] pt-[clamp(1.25rem,2.4vw,2.5rem)] pb-[clamp(1.5rem,2.8vw,2.75rem)]">
+      <div
+        className={`flex flex-1 flex-col ${
+          compact
+            ? 'px-[clamp(1.25rem,2.2vw,2rem)] pt-[clamp(1rem,1.8vw,1.5rem)] pb-[clamp(1.25rem,2vw,1.75rem)]'
+            : 'px-[clamp(1.5rem,3.76vw,4.0625rem)] pt-[clamp(1.25rem,2.4vw,2.5rem)] pb-[clamp(1.5rem,2.8vw,2.75rem)]'
+        }`}
+      >
         <p className="font-body text-[0.625rem] tracking-[0.26em] text-gold uppercase">
           {watch.brand}
         </p>
 
-        <h3 className="mt-2 font-serif text-[clamp(1.5rem,1.75vw,1.875rem)] leading-[1.1] font-medium tracking-[0.08em] text-ink">
+        <h3
+          className={`mt-2 font-serif leading-[1.1] font-medium tracking-[0.08em] text-ink ${
+            compact
+              ? 'text-[clamp(1.25rem,1.45vw,1.5rem)]'
+              : 'text-[clamp(1.5rem,1.75vw,1.875rem)]'
+          }`}
+        >
           <Link
             to={`/watch/${watch.slug}`}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -52,15 +77,29 @@ export function CatalogueCard({ watch }: { watch: Watch }) {
           </Link>
         </h3>
 
-        <p className="mt-[clamp(0.5rem,0.9vw,0.875rem)] font-body text-[clamp(0.6875rem,0.72vw,0.75rem)] tracking-[0.24em] text-ink-muted uppercase">
+        <p
+          className={`font-body tracking-[0.24em] text-ink-muted uppercase ${
+            compact ? 'mt-2 text-[0.625rem]' : 'mt-[clamp(0.5rem,0.9vw,0.875rem)] text-[clamp(0.6875rem,0.72vw,0.75rem)]'
+          }`}
+        >
           REF. {watch.ref}
         </p>
         <p className="mt-1 font-body text-[clamp(0.625rem,0.66vw,0.6875rem)] tracking-[0.18em] text-ink-muted/80 uppercase">
           {watch.material}
         </p>
 
-        <p className="mt-[clamp(1rem,1.6vw,1.5rem)] flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif leading-none tracking-[0.05em] oldstyle-nums">
-          <span className="text-[clamp(1.375rem,1.75vw,1.875rem)] text-gold">
+        <p
+          className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif leading-none tracking-[0.05em] oldstyle-nums ${
+            compact ? 'mt-3' : 'mt-[clamp(1rem,1.6vw,1.5rem)]'
+          }`}
+        >
+          <span
+            className={`text-gold ${
+              compact
+                ? 'text-[clamp(1.25rem,1.45vw,1.5rem)]'
+                : 'text-[clamp(1.375rem,1.75vw,1.875rem)]'
+            }`}
+          >
             {formatPrice(watch.price)}
           </span>
           {onOffer && watch.originalPrice && (
@@ -70,10 +109,14 @@ export function CatalogueCard({ watch }: { watch: Watch }) {
           )}
         </p>
 
-        <div className="mt-auto pt-[clamp(1.5rem,2.6vw,2.25rem)]">
+        <div className={compact ? 'mt-auto pt-4' : 'mt-auto pt-[clamp(1.5rem,2.6vw,2.25rem)]'}>
           <Link
             to={`/watch/${watch.slug}`}
-            className="relative z-10 flex h-[clamp(3rem,3.7vw,4rem)] items-center justify-center gap-3 border border-gold/55 font-body text-[clamp(0.6875rem,0.76vw,0.8125rem)] tracking-[0.24em] text-gold uppercase transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className={`relative z-10 flex items-center justify-center gap-3 border border-gold/55 font-body tracking-[0.24em] text-gold uppercase transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+              compact
+                ? 'h-12 text-[0.625rem]'
+                : 'h-[clamp(3rem,3.7vw,4rem)] text-[clamp(0.6875rem,0.76vw,0.8125rem)]'
+            }`}
           >
             View piece
             <svg

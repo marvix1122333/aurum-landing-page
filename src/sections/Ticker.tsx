@@ -1,7 +1,7 @@
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
-const items = ['Perpetual Movement', 'Water Resistant 300M', 'Since 1887', 'Swiss Made']
+const items = ['Perpetual Movement', 'Water Resistant 300M', 'Since 1952', 'Swiss Made']
 
 /** Seconds for one full pass of the strip. */
 const LOOP_SECONDS = 40

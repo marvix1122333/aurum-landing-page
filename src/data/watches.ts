@@ -453,7 +453,10 @@ const catalogue: WatchSeed[] = [
 /**
  * Derives the four gallery views from what is on disk. Pieces with a separate
  * detail photograph use it for the Dial and Detail views; pieces with a single
- * source derive those crops from the same frame by zooming and repositioning.
+ * source derive those crops from the same frame by repositioning.
+ *
+ * Crops are kept gentle (scale ≤ 1.22) so every view still reads as a
+ * photograph rather than a stretched fragment of one.
  */
 function buildViews(watch: WatchSeed): WatchView[] {
   const detail = watch.detailImage || watch.image
@@ -469,22 +472,22 @@ function buildViews(watch: WatchSeed): WatchView[] {
     {
       label: 'Dial',
       src: detail,
-      position: '50% 44%',
-      scale: 1.05,
+      position: '50% 42%',
+      scale: 1,
       alt: `${watch.name}, dial close-up`,
     },
     {
       label: 'Case',
       src: watch.image,
-      position: '50% 68%',
-      scale: 1.55,
+      position: '50% 62%',
+      scale: 1.22,
       alt: `${watch.name}, case and bracelet detail`,
     },
     {
       label: 'Detail',
       src: detail,
-      position: '52% 38%',
-      scale: 1.45,
+      position: '54% 44%',
+      scale: 1.12,
       alt: `${watch.name}, finishing detail`,
     },
   ]

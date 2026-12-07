@@ -5,6 +5,8 @@ type Hands = {
   second: HTMLElement
   minute: HTMLElement
   hour: HTMLElement
+  dateTens: Element | null
+  dateUnits: Element | null
 }
 
 /**
@@ -31,6 +33,7 @@ export function WatchFace() {
 
     let frame = 0
     let lastTick = -1
+    let lastDay = -1
     let attached = false
 
     const readHands = (): Hands | null => {
@@ -41,7 +44,15 @@ export function WatchFace() {
       const minute = doc.getElementById('aurum-minute-hand')
       const hour = doc.getElementById('aurum-hour-hand')
 
-      return second && minute && hour ? { second, minute, hour } : null
+      return second && minute && hour
+        ? {
+            second,
+            minute,
+            hour,
+            dateTens: doc.getElementById('aurum-date-tens'),
+            dateUnits: doc.getElementById('aurum-date-units'),
+          }
+        : null
     }
 
     const paint = (schedule: boolean) => {
@@ -59,6 +70,7 @@ export function WatchFace() {
       const tick = Math.floor(seconds)
       const minutes = now.getMinutes() + seconds / 60
       const hours = (now.getHours() % 12) + minutes / 60
+      const day = now.getDate()
 
       hands.minute.style.transform = `rotate(${(minutes * 6 - DRAWN_ANGLE.minute).toFixed(3)}deg)`
       hands.hour.style.transform = `rotate(${(hours * 30 - DRAWN_ANGLE.hour).toFixed(3)}deg)`
@@ -66,6 +78,14 @@ export function WatchFace() {
       if (tick !== lastTick || !schedule) {
         lastTick = tick
         hands.second.style.transform = `rotate(${(tick * 6 - DRAWN_ANGLE.second).toFixed(3)}deg)`
+      }
+
+      /* The big date wheel: two discs, each showing one digit of the day. */
+      if (day !== lastDay) {
+        lastDay = day
+        const digits = String(day).padStart(2, '0')
+        if (hands.dateTens) hands.dateTens.textContent = digits[0]
+        if (hands.dateUnits) hands.dateUnits.textContent = digits[1]
       }
 
       if (schedule) frame = requestAnimationFrame(() => paint(true))
@@ -76,6 +96,7 @@ export function WatchFace() {
       if (!readHands()) return
       attached = true
       lastTick = -1
+      lastDay = -1
       paint(!reduceMotion)
     }
 
@@ -97,7 +118,7 @@ export function WatchFace() {
       data="/icons/hero-watch.svg"
       type="image/svg+xml"
       role="img"
-      aria-label="AURUM timepiece with a hand-finished steel case, cream dial and running hands"
+      aria-label="AURUM timepiece with a hand-finished steel case, cream dial, running hands and today's date"
       className="block h-auto w-full select-none"
     >
       AURUM timepiece with a hand-finished steel case and cream dial

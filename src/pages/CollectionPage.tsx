@@ -127,19 +127,33 @@ export function CollectionPage() {
       {/* ------------------------------------------------------------------ */}
       {/* Sticky filter bar                                                  */}
       {/* ------------------------------------------------------------------ */}
-      <div className="sticky top-0 z-30 border-y border-border bg-background/92 backdrop-blur-xl">
+      <div className="sticky top-[var(--header-height)] z-30 border-y border-border bg-background/95 backdrop-blur-xl">
         <div className="container-site">
-          <div className="hidden py-3 lg:block">
-            <FilterControls variant="bar" filters={filters} update={update} />
+          <div className="hidden items-end gap-6 py-3 lg:flex">
+            <div className="flex shrink-0 flex-col gap-2 border-r border-border pr-6">
+              <span className="font-body text-[0.5rem] tracking-[0.3em] text-ink-muted uppercase">
+                Refine
+              </span>
+              <span className="flex h-11 items-center gap-2 font-serif text-lg leading-none text-ink">
+                <span className="text-gold oldstyle-nums">{String(count).padStart(2, '0')}</span>
+                <span className="font-body text-[0.5625rem] tracking-[0.18em] text-ink-muted uppercase">
+                  {count === 1 ? 'piece' : 'pieces'}
+                </span>
+              </span>
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <FilterControls variant="bar" filters={filters} update={update} />
+            </div>
           </div>
 
           <div className="flex items-center gap-3 py-3 lg:hidden">
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="flex min-h-11 shrink-0 items-center gap-2 border border-border px-3 font-body text-[0.625rem] tracking-[0.18em] text-ink uppercase transition-colors duration-300 hover:border-gold/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="group flex min-h-12 shrink-0 items-center gap-2.5 border border-gold/45 bg-gold/10 px-4 font-body text-[0.625rem] tracking-[0.2em] text-gold uppercase transition-colors duration-300 hover:border-gold/70 hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 text-gold">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                 <path
                   d="M3 5h14M6 10h8M9 15h2"
                   stroke="currentColor"
@@ -147,12 +161,16 @@ export function CollectionPage() {
                   strokeLinecap="round"
                 />
               </svg>
-              Filters
-              {activeCount > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center bg-gold px-1 font-body text-[0.5625rem] font-bold tracking-normal text-ink-on-gold">
-                  {activeCount}
-                </span>
-              )}
+              Refine
+              <span
+                className={`flex h-5 min-w-5 items-center justify-center px-1 font-body text-[0.5625rem] font-bold tracking-normal ${
+                  activeCount > 0
+                    ? 'bg-gold text-ink-on-gold'
+                    : 'border border-gold/40 text-gold'
+                }`}
+              >
+                {activeCount > 0 ? activeCount : '0'}
+              </span>
             </button>
 
             <span className="relative ml-auto min-w-0 max-w-[11rem] flex-1">
@@ -162,7 +180,7 @@ export function CollectionPage() {
                 onChange={(event) =>
                   update({ sort: event.target.value as (typeof sorts)[number]['id'] })
                 }
-                className="h-11 w-full appearance-none border border-border bg-transparent pr-8 pl-3 font-body text-[0.625rem] tracking-[0.08em] text-ink uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="h-12 w-full appearance-none border border-border bg-background-alt pr-8 pl-3 font-body text-[0.625rem] tracking-[0.08em] text-ink uppercase transition-colors duration-300 [color-scheme:dark] hover:border-gold/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 {sorts.map((option) => (
                   <option key={option.id} value={option.id}>

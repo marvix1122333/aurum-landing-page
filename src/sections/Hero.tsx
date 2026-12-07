@@ -1,7 +1,6 @@
 import {
   animate,
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -17,7 +16,6 @@ import {
   heroStagger,
   lineGrow,
   maskReveal,
-  outlineSheen,
   watchEnter,
   watchFloat,
 } from '../lib/motion'
@@ -45,14 +43,9 @@ export function Hero() {
   const watchParallax = useTransform(scrollYProgress, [0, 1], [0, 90])
   const ghostParallax = useTransform(scrollYProgress, [0, 1], [0, -120])
 
-  /* Pointer tilt + gold spotlight. */
+  /* Pointer tilt. */
   const tiltX = useSpring(0, { stiffness: 120, damping: 18, mass: 0.4 })
   const tiltY = useSpring(0, { stiffness: 120, damping: 18, mass: 0.4 })
-  const spotX = useMotionValue(-600)
-  const spotY = useMotionValue(-600)
-  const spotXSpring = useSpring(spotX, { stiffness: 55, damping: 20, mass: 0.6 })
-  const spotYSpring = useSpring(spotY, { stiffness: 55, damping: 20, mass: 0.6 })
-  const spotlight = useMotionTemplate`radial-gradient(34rem circle at ${spotXSpring}px ${spotYSpring}px, color-mix(in srgb, var(--gold) 9%, transparent), transparent 70%)`
 
   /* Price count-up. */
   const price = useMotionValue(0)
@@ -76,10 +69,6 @@ export function Hero() {
   function handlePointerMove(event: ReactPointerEvent<HTMLElement>) {
     if (reduceMotion || event.pointerType !== 'mouse') return
 
-    const bounds = event.currentTarget.getBoundingClientRect()
-    spotX.set(event.clientX - bounds.left)
-    spotY.set(event.clientY - bounds.top)
-
     const watch = watchRef.current?.getBoundingClientRect()
     if (!watch) return
 
@@ -93,8 +82,6 @@ export function Hero() {
   function handlePointerLeave() {
     tiltX.set(0)
     tiltY.set(0)
-    spotX.set(-600)
-    spotY.set(-600)
   }
 
   return (
@@ -105,12 +92,6 @@ export function Hero() {
       onPointerLeave={handlePointerLeave}
       className="relative isolate overflow-x-clip"
     >
-      <motion.div
-        aria-hidden="true"
-        style={{ background: spotlight }}
-        className="pointer-events-none absolute inset-0 z-0 hidden lg:block"
-      />
-
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
         <div
           className="absolute top-[11.05rem] left-[28.22%] origin-top-left"
@@ -149,7 +130,7 @@ export function Hero() {
                 variants={eyebrowText}
                 className="text-[clamp(0.75rem,0.868vw,0.9375rem)] tracking-[0.075em] text-gold uppercase"
               >
-                Swiss made · Since 1887
+                Swiss made · Since 1952
               </motion.span>
             </div>
 
@@ -159,8 +140,12 @@ export function Hero() {
                   <motion.span variants={maskReveal} className="block">
                     {line.outlined ? (
                       <motion.span
-                        animate={reduceMotion ? undefined : outlineSheen}
-                        className="relative top-[-0.15rem] block text-[clamp(3.25rem,7.93vw,8.56rem)] tracking-[0.1em] text-transparent uppercase [-webkit-text-stroke:0.015em_var(--gold)]"
+                        initial={{ backgroundPosition: '160% 50%' }}
+                        whileHover={
+                          reduceMotion ? undefined : { backgroundPosition: '-60% 50%' }
+                        }
+                        transition={{ duration: 1.3, ease: 'easeInOut' }}
+                        className="relative top-[-0.15rem] block cursor-default text-[clamp(3.25rem,7.93vw,8.56rem)] tracking-[0.1em] text-transparent uppercase [-webkit-text-stroke:0.015em_var(--gold)]"
                         style={{
                           backgroundImage:
                             'linear-gradient(100deg, transparent 34%, color-mix(in srgb, var(--gold-light) 65%, transparent) 50%, transparent 66%)',

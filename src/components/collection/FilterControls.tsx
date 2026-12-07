@@ -26,21 +26,30 @@ const prices = priceBands.map((band) => ({
  * sort — rendered either as the sticky desktop strip with native selects or as
  * touch-sized chips inside the mobile sheet. Both share the same state, so the
  * two never drift apart.
+ *
+ * Every surface and popup is explicitly dark: `color-scheme: dark` plus the
+ * global option styling in index.css keeps native menus from flashing white.
  */
 export function FilterControls({ filters, update, variant }: FilterControlsProps) {
   if (variant === 'sheet') {
     return (
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-7">
         <ChipGroup
           legend="House"
           value={filters.brand}
-          options={[ALL, ...brands].map((brand) => ({ value: brand, label: brand }))}
+          options={[ALL, ...brands].map((brand) => ({
+            value: brand,
+            label: brand === ALL ? 'All houses' : brand,
+          }))}
           onChange={(brand) => update({ brand })}
         />
         <ChipGroup
           legend="Material"
           value={filters.material}
-          options={[ALL, ...materialGroups].map((group) => ({ value: group, label: group }))}
+          options={[ALL, ...materialGroups].map((group) => ({
+            value: group,
+            label: group === ALL ? 'All materials' : group,
+          }))}
           onChange={(material) => update({ material })}
         />
         <ChipGroup
@@ -61,12 +70,12 @@ export function FilterControls({ filters, update, variant }: FilterControlsProps
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+    <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
       <SelectField
         label="House"
         value={filters.brand}
         onChange={(brand) => update({ brand })}
-        className="w-[8rem]"
+        className="w-[8.5rem]"
       >
         <option value={ALL}>All houses</option>
         {brands.map((brand) => (
@@ -117,12 +126,17 @@ export function FilterControls({ filters, update, variant }: FilterControlsProps
         ))}
       </SelectField>
 
-      <OfferSwitch filters={filters} update={update} variant="bar" />
+      <div className="ml-auto border-l border-border pl-5">
+        <OfferSwitch filters={filters} update={update} variant="bar" />
+      </div>
     </div>
   )
 }
 
-/** A small label above a native select, so the control stays keyboard-native. */
+/**
+ * A small label above a native select, so the control stays keyboard-native
+ * while wearing the house's hairline surface and warm dark popup.
+ */
 export function SelectField({
   label,
   value,
@@ -142,7 +156,7 @@ export function SelectField({
     <div className={`flex flex-col gap-2 ${className}`}>
       <label
         htmlFor={id}
-        className="font-body text-[0.5625rem] tracking-[0.28em] text-gold uppercase"
+        className="font-body text-[0.5rem] tracking-[0.3em] text-gold/90 uppercase"
       >
         {label}
       </label>
@@ -151,7 +165,7 @@ export function SelectField({
           id={id}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="h-11 w-full appearance-none border border-border bg-transparent pr-9 pl-3 font-body text-[0.75rem] tracking-[0.06em] text-ink uppercase transition-colors duration-300 hover:border-gold/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="h-11 w-full appearance-none border border-border bg-background-alt pr-9 pl-3 font-body text-[0.6875rem] tracking-[0.1em] text-ink uppercase transition-colors duration-300 [color-scheme:dark] hover:border-gold/60 focus-visible:border-gold/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {children}
         </select>
@@ -193,10 +207,10 @@ function ChipGroup({
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(option.value)}
-              className={`flex min-h-11 items-center border px-4 font-body text-[0.6875rem] tracking-[0.12em] uppercase transition-colors duration-300 ${
+              className={`flex min-h-11 items-center border px-4 font-body text-[0.6875rem] tracking-[0.12em] uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                 selected
-                  ? 'border-gold/60 bg-glow-darker/40 text-ink'
-                  : 'border-border text-ink-muted hover:border-gold/40 hover:text-ink'
+                  ? 'border-gold/70 bg-gold/12 text-ink'
+                  : 'border-border bg-background-alt/60 text-ink-muted hover:border-gold/40 hover:text-ink'
               }`}
             >
               {option.label}
@@ -220,9 +234,9 @@ export function OfferSwitch({
   const offerCount = selectWatches({ ...filters, offer: true }).length
 
   return (
-    <div className={variant === 'bar' ? 'flex flex-col gap-2' : ''}>
+    <div className={variant === 'bar' ? 'flex flex-col gap-2' : 'flex flex-col gap-3'}>
       {variant === 'bar' && (
-        <span className="font-body text-[0.5625rem] tracking-[0.28em] text-gold uppercase">
+        <span className="font-body text-[0.5rem] tracking-[0.3em] text-gold/90 uppercase">
           Offer
         </span>
       )}
@@ -231,12 +245,16 @@ export function OfferSwitch({
         role="switch"
         aria-checked={filters.offer}
         onClick={() => update({ offer: !filters.offer })}
-        className="group flex min-h-11 items-center gap-3 text-left"
+        className={`group flex min-h-11 items-center gap-3 border px-3 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+          filters.offer
+            ? 'border-gold/60 bg-gold/10'
+            : 'border-border bg-background-alt/60 hover:border-gold/40'
+        } ${variant === 'sheet' ? 'w-full px-4 py-3' : ''}`}
       >
         <span
           aria-hidden="true"
           className={`relative block h-6 w-11 shrink-0 border transition-colors duration-300 ${
-            filters.offer ? 'border-gold/70 bg-gold/25' : 'border-border bg-transparent'
+            filters.offer ? 'border-gold/70 bg-gold/25' : 'border-border bg-background'
           }`}
         >
           <span

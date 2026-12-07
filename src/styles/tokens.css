@@ -86,4 +86,7 @@
 
   --container-width: 93rem;
   --container-gutter: clamp(1.5rem, 6.94vw, 7.5rem);
+
+  /* Fixed header height — shared by the shell, sticky bars and anchor offsets. */
+  --header-height: clamp(4.5rem, 6.94vw, 7.5rem);
 }
