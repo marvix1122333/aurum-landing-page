@@ -94,7 +94,7 @@ export function ArtOfMovement() {
           <motion.div variants={fadeUpSoft} className="mt-[clamp(2.25rem,4.4vw,4.5rem)]">
             <Link
               to="/craftsmanship"
-              className="group relative flex h-[clamp(3.5rem,4vw,4.25rem)] w-full items-center justify-center gap-4 overflow-hidden border border-ink-on-gold/20 font-body text-[0.6875rem] font-medium tracking-[0.24em] text-gold uppercase transition-colors duration-300 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-on-gold"
+              className="group relative flex h-[clamp(3.5rem,4vw,4.25rem)] w-full items-center justify-center gap-4 overflow-hidden border border-ink-on-gold/20 font-body text-[0.6875rem] font-medium tracking-[0.24em] text-gold uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold-bright focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-on-gold motion-reduce:transition-none"
               style={{
                 backgroundImage:
                   'linear-gradient(90deg, var(--background) 56%, color-mix(in srgb, var(--gold) 22%, var(--background)) 100%)',

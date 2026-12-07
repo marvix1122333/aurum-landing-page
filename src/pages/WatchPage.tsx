@@ -9,11 +9,24 @@ import { RelatedPieces } from '../components/product/RelatedPieces'
 import { ShareButton } from '../components/product/ShareButton'
 import { StickyEnquiryBar } from '../components/product/StickyEnquiryBar'
 import { WatchGallery } from '../components/product/WatchGallery'
+import { WatchViewMedia } from '../components/product/WatchViewMedia'
 import { WishlistButton } from '../components/product/WishlistButton'
-import { Picture } from '../components/ui/Picture'
-import { formatPrice, getWatch, isOnOffer } from '../data/watches'
+import { formatPrice, getWatch, isOnOffer, type StudyKind } from '../data/watches'
 import { easeOut } from '../lib/motion'
 import { NotFound } from './NotFound'
+
+/** Maps a chapter title to the study that best illustrates it. */
+function studyForChapter(title: string): StudyKind | null {
+  const label = title.toLowerCase()
+  if (label.includes('dial') || label.includes('display')) return 'dial'
+  if (label.includes('movement') || label.includes('module') || label.includes('calibre')) {
+    return 'detail'
+  }
+  if (label.includes('case') || label.includes('stone') || label.includes('bracelet')) {
+    return 'case'
+  }
+  return null
+}
 
 /** Product page for one piece: gallery, offer, enquiry, chapters and details. */
 export function WatchPage() {
@@ -28,8 +41,12 @@ export function WatchPage() {
   if (!watch) return <NotFound />
 
   const onOffer = isOnOffer(watch)
-  /* Each chapter gets a different gallery view, so imagery travels with the story. */
-  const chapterView = watch.views[(chapter + 1) % watch.views.length]
+  /* The imagery follows the story: dial plate for the dial, movement for the
+     calibre, cross-section for the case. */
+  const chapterStudy = studyForChapter(watch.chapters[chapter]?.title ?? '')
+  const chapterView =
+    watch.views.find((view) => view.study === chapterStudy) ??
+    watch.views[(chapter + 1) % watch.views.length]
 
   const specs = [
     { label: 'Case', value: watch.specs.case },
@@ -181,7 +198,7 @@ export function WatchPage() {
                   type="button"
                   onClick={() => setEnquiryOpen(true)}
                   style={{ borderRadius: '1.75rem 0 2.25rem 0 / 1.75rem 0 2.5rem 0' }}
-                  className="flex h-14 w-full items-center justify-center gap-3 bg-gold px-6 font-body text-[clamp(0.625rem,0.9vw,0.6875rem)] font-medium tracking-[0.22em] text-ink-on-gold uppercase transition-colors duration-300 hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="flex h-14 w-full items-center justify-center gap-3 bg-gold px-6 font-body text-[clamp(0.625rem,0.9vw,0.6875rem)] font-medium tracking-[0.22em] text-ink-on-gold uppercase transition-[color,background-color,font-weight] duration-300 hover:bg-gold-hover hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
                 >
                   Enquire about this piece
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
@@ -265,12 +282,10 @@ export function WatchPage() {
                   transition={{ duration: 0.45, ease: easeOut }}
                   className="relative"
                 >
-                  <Picture
-                    src={chapterView.src}
-                    alt={chapterView.alt}
+                  <WatchViewMedia
+                    watch={watch}
+                    view={chapterView}
                     sizes="(min-width: 1024px) 36vw, 92vw"
-                    position={chapterView.position}
-                    scale={chapterView.scale}
                     className="aspect-[4/5] w-full border border-border"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 border-t border-border/70 bg-background/75 px-4 py-3 backdrop-blur-sm">

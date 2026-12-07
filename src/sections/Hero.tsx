@@ -185,7 +185,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="absolute inset-0 origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
               />
-              <span className="relative z-10 text-[0.8125rem] font-medium tracking-[0.14em] text-ink uppercase transition-colors duration-300 group-hover:text-ink-on-gold">
+              <span className="relative z-10 text-[0.8125rem] font-medium tracking-[0.14em] text-ink uppercase transition-[color,font-weight] duration-300 group-hover:font-bold group-hover:text-ink-on-gold group-focus-visible:font-bold motion-reduce:transition-none">
                 Explore collection
               </span>
             </motion.a>

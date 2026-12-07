@@ -14,7 +14,7 @@ export function WishlistButton({ watch }: { watch: Watch }) {
       type="button"
       onClick={() => toggle(watch.slug)}
       aria-pressed={saved}
-      className={`flex h-[3.5rem] items-center justify-center gap-3 border px-5 font-body text-[0.625rem] tracking-[0.2em] uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+      className={`flex h-[3.5rem] items-center justify-center gap-3 border px-5 font-body text-[0.625rem] tracking-[0.2em] uppercase transition-[color,background-color,border-color,font-weight] duration-300 hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none ${
         saved
           ? 'border-gold/60 text-gold'
           : 'border-border text-ink-muted hover:border-gold/50 hover:text-ink'

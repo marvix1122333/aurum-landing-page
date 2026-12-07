@@ -4,8 +4,8 @@ import type { PointerEvent as ReactPointerEvent } from 'react'
 import type { Watch } from '../../data/watches'
 import { easeOut } from '../../lib/motion'
 import { OfferBadge } from '../ui/OfferBadge'
-import { Picture } from '../ui/Picture'
 import { ImageLightbox } from './ImageLightbox'
+import { WatchViewMedia } from './WatchViewMedia'
 
 const MAIN_SIZES = '(min-width: 1024px) 88vw, 94vw'
 const ZOOM_SIZES = '(min-width: 1024px) 100vw, 94vw'
@@ -70,7 +70,7 @@ export function WatchGallery({ watch }: { watch: Watch }) {
       <div className="hidden gap-5 lg:grid lg:grid-cols-[5.5rem_minmax(0,1fr)]">
         <div
           role="group"
-          aria-label={`Photographs of the ${watch.name}`}
+          aria-label={`Views of the ${watch.name}`}
           className="flex flex-col gap-3"
         >
           {views.map((view, index) => (
@@ -83,17 +83,19 @@ export function WatchGallery({ watch }: { watch: Watch }) {
                 active === index ? 'border-gold' : 'border-border hover:border-gold/50'
               }`}
             >
-              <Picture
-                src={view.src}
-                alt=""
-                sizes="88px"
-                position={view.position}
-                scale={view.scale}
-                className="aspect-[4/5] w-full"
-                imageClassName={
+              <div
+                className={`transition-opacity duration-300 motion-reduce:transition-none ${
                   active === index ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'
-                }
-              />
+                }`}
+              >
+                <WatchViewMedia
+                  watch={watch}
+                  view={view}
+                  sizes="88px"
+                  decorative
+                  className="aspect-[4/5] w-full"
+                />
+              </div>
               <span
                 className={`block border-t py-1.5 text-center font-body text-[0.5625rem] tracking-[0.18em] uppercase transition-colors ${
                   active === index
@@ -116,7 +118,9 @@ export function WatchGallery({ watch }: { watch: Watch }) {
             }}
             onPointerLeave={() => setZoomed(false)}
             onPointerMove={handlePointerMove}
-            aria-label={`Enlarge the ${views[active].label.toLowerCase()} photograph of the ${watch.name}`}
+            aria-label={`Enlarge the ${views[active].label.toLowerCase()} ${
+              views[active].study ? 'technical study' : 'photograph'
+            } of the ${watch.name}`}
             className="group block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold"
           >
             <div className="relative aspect-[4/5] overflow-hidden">
@@ -136,13 +140,12 @@ export function WatchGallery({ watch }: { watch: Watch }) {
                       zoomed ? 'scale-[1.4]' : 'scale-100'
                     }`}
                   >
-                    <Picture
-                      src={views[active].src}
-                      alt={views[active].alt}
+                    <WatchViewMedia
+                      watch={watch}
+                      view={views[active]}
                       sizes={zoomed ? ZOOM_SIZES : MAIN_SIZES}
-                      position={views[active].position}
-                      scale={views[active].scale}
                       priority={active === 0}
+                      decorative
                       className="h-full w-full"
                     />
                   </div>
@@ -189,17 +192,18 @@ export function WatchGallery({ watch }: { watch: Watch }) {
                 <button
                   type="button"
                   onClick={(event) => openLightbox(index, event.currentTarget)}
-                  aria-label={`Enlarge the ${view.label.toLowerCase()} photograph of the ${watch.name}`}
+                  aria-label={`Enlarge the ${view.label.toLowerCase()} ${
+                    view.study ? 'technical study' : 'photograph'
+                  } of the ${watch.name}`}
                   className="block w-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden">
-                    <Picture
-                      src={view.src}
-                      alt={view.alt}
+                    <WatchViewMedia
+                      watch={watch}
+                      view={view}
                       sizes="92vw"
-                      position={view.position}
-                      scale={view.scale}
                       priority={index === 0}
+                      decorative
                       className="h-full w-full"
                     />
                     <span
@@ -247,6 +251,7 @@ export function WatchGallery({ watch }: { watch: Watch }) {
       <AnimatePresence>
         {lightboxOpen && (
           <ImageLightbox
+            watch={watch}
             views={views}
             index={active}
             title={watch.name}

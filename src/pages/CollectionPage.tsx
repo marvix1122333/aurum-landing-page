@@ -151,7 +151,7 @@ export function CollectionPage() {
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="group flex min-h-12 shrink-0 items-center gap-2.5 border border-gold/45 bg-gold/10 px-4 font-body text-[0.625rem] tracking-[0.2em] text-gold uppercase transition-colors duration-300 hover:border-gold/70 hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="group flex min-h-12 shrink-0 items-center gap-2.5 border border-gold/45 bg-gold/10 px-4 font-body text-[0.625rem] tracking-[0.2em] text-gold uppercase transition-[color,background-color,border-color,font-weight] duration-300 hover:border-gold/70 hover:bg-gold/15 hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
             >
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                 <path
@@ -231,7 +231,7 @@ export function CollectionPage() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="flex min-h-11 items-center gap-2 font-body text-[0.625rem] tracking-[0.2em] text-gold uppercase transition-colors duration-300 hover:text-gold-light"
+                  className="flex min-h-11 items-center gap-2 font-body text-[0.625rem] tracking-[0.2em] text-gold uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold-light focus-visible:font-bold motion-reduce:transition-none"
                 >
                   Clear all filters
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-3 w-3">
@@ -321,7 +321,7 @@ function EmptyState({ onReset, reduceMotion }: { onReset: () => void; reduceMoti
       <button
         type="button"
         onClick={onReset}
-        className="group relative mt-[clamp(2rem,3vw,2.5rem)] inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden border border-gold/60 px-7 font-body text-[0.6875rem] tracking-[0.22em] text-gold uppercase transition-colors duration-300 hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="group relative mt-[clamp(2rem,3vw,2.5rem)] inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden border border-gold/60 px-7 font-body text-[0.6875rem] tracking-[0.22em] text-gold uppercase transition-[color,font-weight] duration-300 group-hover:font-bold hover:text-ink-on-gold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
       >
         <span
           aria-hidden="true"

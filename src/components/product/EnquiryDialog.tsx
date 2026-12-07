@@ -223,7 +223,7 @@ export function EnquiryDialog({ watch, open, onClose }: EnquiryDialogProps) {
                   ref={successRef}
                   type="button"
                   onClick={close}
-                  className="mt-7 flex h-14 w-full items-center justify-center gap-3 border border-gold/60 px-8 font-body text-[0.6875rem] tracking-[0.24em] text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="mt-7 flex h-14 w-full items-center justify-center gap-3 border border-gold/60 px-8 font-body text-[0.6875rem] tracking-[0.24em] text-gold uppercase transition-[color,background-color,border-color,font-weight] duration-300 hover:bg-gold hover:font-bold hover:text-ink-on-gold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
                 >
                   Back to the piece
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
@@ -283,7 +283,7 @@ export function EnquiryDialog({ watch, open, onClose }: EnquiryDialogProps) {
                 <button
                   type="submit"
                   style={{ borderRadius: '1.75rem 0 2.25rem 0 / 1.75rem 0 2.5rem 0' }}
-                  className="mt-8 flex h-14 w-full items-center justify-center bg-gold font-body text-[0.6875rem] font-medium tracking-[0.24em] text-ink-on-gold uppercase transition-colors duration-300 hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="mt-8 flex h-14 w-full items-center justify-center bg-gold font-body text-[0.6875rem] font-medium tracking-[0.24em] text-ink-on-gold uppercase transition-[color,background-color,font-weight] duration-300 hover:bg-gold-hover hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
                 >
                   Request a viewing
                 </button>

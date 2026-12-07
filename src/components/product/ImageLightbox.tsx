@@ -3,9 +3,9 @@ import { useLenis } from 'lenis/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
-import type { WatchView } from '../../data/watches'
+import type { Watch, WatchView } from '../../data/watches'
 import { easeOut } from '../../lib/motion'
-import { Picture } from '../ui/Picture'
+import { WatchViewMedia } from './WatchViewMedia'
 
 type Transform = { scale: number; x: number; y: number }
 
@@ -19,6 +19,7 @@ function clamp(value: number, min: number, max: number) {
 }
 
 type ImageLightboxProps = {
+  watch: Watch
   views: WatchView[]
   index: number
   title: string
@@ -32,6 +33,7 @@ type ImageLightboxProps = {
  * up to 4×. While zoomed, one finger or the mouse pans the photograph.
  */
 export function ImageLightbox({
+  watch,
   views,
   index,
   title,
@@ -369,12 +371,10 @@ export function ImageLightbox({
             }}
             className="h-full w-full"
           >
-            <Picture
-              src={view.src}
-              alt={view.alt}
+            <WatchViewMedia
+              watch={watch}
+              view={view}
               sizes="92vw"
-              position={view.position}
-              scale={view.scale}
               className="h-full w-full border border-border"
             />
           </div>

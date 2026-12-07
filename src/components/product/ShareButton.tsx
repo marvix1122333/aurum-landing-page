@@ -62,7 +62,7 @@ export function ShareButton() {
       <button
         type="button"
         onClick={handleShare}
-        className="flex h-[3.5rem] items-center justify-center gap-3 border border-border px-5 font-body text-[0.625rem] tracking-[0.2em] text-ink-muted uppercase transition-colors duration-300 hover:border-gold/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="flex h-[3.5rem] items-center justify-center gap-3 border border-border px-5 font-body text-[0.625rem] tracking-[0.2em] text-ink-muted uppercase transition-[color,border-color,font-weight] duration-300 hover:border-gold/50 hover:font-bold hover:text-ink focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
           <circle cx="18" cy="5" r="2.4" stroke="currentColor" strokeWidth="1.3" />

@@ -28,7 +28,7 @@ export function NotFound() {
         <div className="mt-[clamp(2.5rem,4vw,3.5rem)] flex flex-wrap items-center gap-x-10 gap-y-4">
           <Link
             to="/"
-            className="group relative inline-flex min-h-11 items-center font-body text-[0.8125rem] tracking-[0.16em] text-ink uppercase transition-colors duration-300 hover:text-gold"
+            className="group relative inline-flex min-h-11 items-center font-body text-[0.8125rem] tracking-[0.16em] text-ink uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold focus-visible:font-bold motion-reduce:transition-none"
           >
             Return home
             <span
@@ -38,7 +38,7 @@ export function NotFound() {
           </Link>
           <Link
             to="/collection"
-            className="group relative inline-flex min-h-11 items-center font-body text-[0.8125rem] tracking-[0.16em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
+            className="group relative inline-flex min-h-11 items-center font-body text-[0.8125rem] tracking-[0.16em] text-ink-muted uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold focus-visible:font-bold motion-reduce:transition-none"
           >
             View collection
             <span

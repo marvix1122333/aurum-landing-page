@@ -51,6 +51,54 @@
   --cta-border: #4a4537;
   --ticker-ink: #6e6e6e;
 
+  /* Technical plates — the vector watch studies in the gallery */
+  --plate-bg: #0a0807;
+  --plate-glow: #1b1510;
+  --plate-line: #5c4c2c;
+
+  --metal-gold-light: #f1e0a8;
+  --metal-gold-mid: #c9a94f;
+  --metal-gold-dark: #7c662c;
+  --metal-gold-edge: #584a21;
+
+  --metal-rose-light: #f0c3a8;
+  --metal-rose-mid: #c47a56;
+  --metal-rose-dark: #7a4430;
+  --metal-rose-edge: #5a3022;
+
+  --metal-steel-light: #e3e7ea;
+  --metal-steel-mid: #a8aeb3;
+  --metal-steel-dark: #5d6369;
+  --metal-steel-edge: #40454a;
+
+  --metal-dark-light: #5b5752;
+  --metal-dark-mid: #2c2926;
+  --metal-dark-dark: #121110;
+  --metal-dark-edge: #000000;
+
+  --metal-diamond-light: #f5f0e7;
+  --metal-diamond-mid: #c9c2b4;
+  --metal-diamond-dark: #7e786c;
+  --metal-diamond-edge: #5b564d;
+
+  --dial-black-base: #141210;
+  --dial-black-deep: #080706;
+  --dial-blue-base: #10243a;
+  --dial-blue-deep: #081524;
+  --dial-green-base: #15281d;
+  --dial-green-deep: #0b1710;
+  --dial-silver-base: #cfc7b6;
+  --dial-silver-deep: #a89f8d;
+  --dial-gold-base: #7a5c25;
+  --dial-gold-deep: #4f3a15;
+  --dial-grey-base: #36322d;
+  --dial-grey-deep: #1d1a17;
+
+  --plate-ruby: #8c3a3f;
+  --plate-ruby-light: #c06a6e;
+  --plate-blued: #38536b;
+  --plate-blued-light: #5c7d99;
+
   /* Semantic aliases (kept from the original token set) */
   --brand: var(--gold);
   --brand-hover: var(--gold-hover);

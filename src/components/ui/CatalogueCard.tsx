@@ -112,7 +112,7 @@ export function CatalogueCard({
         <div className={compact ? 'mt-auto pt-4' : 'mt-auto pt-[clamp(1.5rem,2.6vw,2.25rem)]'}>
           <Link
             to={`/watch/${watch.slug}`}
-            className={`relative z-10 flex items-center justify-center gap-3 border border-gold/55 font-body tracking-[0.24em] text-gold uppercase transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+            className={`relative z-10 flex items-center justify-center gap-3 border border-gold/55 font-body tracking-[0.24em] text-gold uppercase transition-[color,background-color,border-color,font-weight] duration-300 group-hover:border-gold group-hover:bg-gold group-hover:font-bold group-hover:text-ink-on-gold group-focus-within:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none ${
               compact
                 ? 'h-12 text-[0.625rem]'
                 : 'h-[clamp(3rem,3.7vw,4rem)] text-[clamp(0.6875rem,0.76vw,0.8125rem)]'

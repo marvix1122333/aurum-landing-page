@@ -97,7 +97,7 @@ export function WishlistPage() {
           <div className="flex flex-wrap items-center gap-6">
             <Link
               to="/collection"
-              className="inline-flex min-h-11 items-center gap-3 font-body text-[0.6875rem] tracking-[0.22em] text-ink-muted uppercase transition-colors duration-300 hover:text-gold"
+              className="inline-flex min-h-11 items-center gap-3 font-body text-[0.6875rem] tracking-[0.22em] text-ink-muted uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold focus-visible:font-bold motion-reduce:transition-none"
             >
               <span aria-hidden="true" className="h-px w-8 bg-gold" />
               Continue browsing
@@ -106,7 +106,7 @@ export function WishlistPage() {
               <button
                 type="button"
                 onClick={clear}
-                className="inline-flex min-h-11 items-center gap-2 font-body text-[0.6875rem] tracking-[0.22em] text-gold uppercase transition-colors duration-300 hover:text-gold-light"
+                className="inline-flex min-h-11 items-center gap-2 font-body text-[0.6875rem] tracking-[0.22em] text-gold uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold-light focus-visible:font-bold motion-reduce:transition-none"
               >
                 Clear list
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-3 w-3">
@@ -157,7 +157,7 @@ export function WishlistPage() {
             </p>
             <Link
               to="/collection"
-              className="group relative mt-[clamp(2rem,3vw,2.5rem)] inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden border border-gold/60 px-7 font-body text-[0.6875rem] tracking-[0.22em] text-gold uppercase transition-colors duration-300 hover:text-ink-on-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="group relative mt-[clamp(2rem,3vw,2.5rem)] inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden border border-gold/60 px-7 font-body text-[0.6875rem] tracking-[0.22em] text-gold uppercase transition-[color,font-weight] duration-300 group-hover:font-bold hover:text-ink-on-gold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
             >
               <span
                 aria-hidden="true"

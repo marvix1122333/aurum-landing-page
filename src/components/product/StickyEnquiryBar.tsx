@@ -78,7 +78,7 @@ export function StickyEnquiryBar({ watch, anchorRef, onEnquire }: StickyEnquiryB
             <button
               type="button"
               onClick={onEnquire}
-              className="flex h-12 shrink-0 items-center justify-center gap-2 bg-gold px-5 font-body text-[0.625rem] font-medium tracking-[0.18em] text-ink-on-gold uppercase transition-colors duration-300 hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="flex h-12 shrink-0 items-center justify-center gap-2 bg-gold px-5 font-body text-[0.625rem] font-medium tracking-[0.18em] text-ink-on-gold uppercase transition-[color,background-color,font-weight] duration-300 hover:bg-gold-hover hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
               style={{ borderRadius: '1.25rem 0 1.5rem 0 / 1.25rem 0 1.75rem 0' }}
             >
               Enquire

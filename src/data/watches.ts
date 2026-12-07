@@ -21,6 +21,9 @@ export type WatchChapter = {
 /** The four gallery views every piece carries. */
 export type ViewLabel = 'Full' | 'Dial' | 'Case' | 'Detail'
 
+/** The three vector technical studies that stand in for macro photography. */
+export type StudyKind = 'dial' | 'case' | 'detail'
+
 export type WatchView = {
   label: ViewLabel
   /** Source photograph. The picture component swaps in its optimised variants. */
@@ -30,6 +33,11 @@ export type WatchView = {
   /** Extra zoom on top of object-cover, used to derive crops from one photo. */
   scale: number
   alt: string
+  /**
+   * Macro views are drawn as vector plates instead of magnifying a 1200px
+   * frame, so the Dial, Case and Detail views stay sharp at any zoom.
+   */
+  study?: StudyKind
 }
 
 export type Watch = {
@@ -451,12 +459,9 @@ const catalogue: WatchSeed[] = [
 ]
 
 /**
- * Derives the four gallery views from what is on disk. Pieces with a separate
- * detail photograph use it for the Dial and Detail views; pieces with a single
- * source derive those crops from the same frame by repositioning.
- *
- * Crops are kept gentle (scale ≤ 1.22) so every view still reads as a
- * photograph rather than a stretched fragment of one.
+ * Assembles the gallery views. The full frame stays a photograph; the macro
+ * views become vector technical studies, because cropping a 1200px photo into
+ * a dial close-up only magnifies soft pixels.
  */
 function buildViews(watch: WatchSeed): WatchView[] {
   const detail = watch.detailImage || watch.image
@@ -474,21 +479,24 @@ function buildViews(watch: WatchSeed): WatchView[] {
       src: detail,
       position: '50% 42%',
       scale: 1,
-      alt: `${watch.name}, dial close-up`,
+      alt: `${watch.name}, ${watch.dialColor.toLowerCase()} dial technical study`,
+      study: 'dial',
     },
     {
       label: 'Case',
       src: watch.image,
       position: '50% 62%',
       scale: 1.22,
-      alt: `${watch.name}, case and bracelet detail`,
+      alt: `${watch.name}, case cross-section technical study`,
+      study: 'case',
     },
     {
       label: 'Detail',
       src: detail,
       position: '54% 44%',
       scale: 1.12,
-      alt: `${watch.name}, finishing detail`,
+      alt: `${watch.name}, movement technical study`,
+      study: 'detail',
     },
   ]
 }
