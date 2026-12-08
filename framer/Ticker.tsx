@@ -1,6 +1,6 @@
 import { addPropertyControls, ControlType } from 'framer'
-import { imageSrc, themeControls, themeVars, useAurumStyles } from './kit'
-import type { CSSVars, ImageValue, ThemeProps } from './kit'
+import { imageSrc, themeControls, themeVars, useAurumStyles } from './kit.tsx'
+import type { CSSVars, ImageValue, ThemeProps } from './kit.tsx'
 
 type TickerProps = ThemeProps & {
   items?: string[]

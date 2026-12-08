@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { ControlType } from 'framer'
-import { theme } from './AurumTheme'
+import { theme } from './AurumTheme.ts'
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */

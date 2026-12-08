@@ -12,8 +12,8 @@ import {
   useAurumStyles,
   useCountUp,
   WatchDial,
-} from './kit'
-import type { ImageValue, ThemeProps } from './kit'
+} from './kit.tsx'
+import type { ImageValue, ThemeProps } from './kit.tsx'
 
 type HeadlineLine = { text?: string; outlined?: boolean }
 

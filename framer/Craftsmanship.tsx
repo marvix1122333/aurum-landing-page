@@ -10,8 +10,8 @@ import {
   useAurumStyles,
   useCountUp,
   useInView,
-} from './kit'
-import type { ThemeProps } from './kit'
+} from './kit.tsx'
+import type { ThemeProps } from './kit.tsx'
 
 type CraftsmanshipProps = ThemeProps & {
   titleLine1?: string

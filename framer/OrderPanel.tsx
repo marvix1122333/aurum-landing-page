@@ -8,8 +8,8 @@ import {
   themeVars,
   useAurumStyles,
   WatchDial,
-} from './kit'
-import type { ImageValue, ThemeProps } from './kit'
+} from './kit.tsx'
+import type { ImageValue, ThemeProps } from './kit.tsx'
 
 type Option = { title?: string; detail?: string }
 

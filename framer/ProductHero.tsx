@@ -9,8 +9,8 @@ import {
   themeVars,
   useAurumStyles,
   WatchDial,
-} from './kit'
-import type { ImageValue, ThemeProps } from './kit'
+} from './kit.tsx'
+import type { ImageValue, ThemeProps } from './kit.tsx'
 
 type Crumb = { label?: string; href?: string }
 type GalleryView = { image?: ImageValue; label?: string; alt?: string }

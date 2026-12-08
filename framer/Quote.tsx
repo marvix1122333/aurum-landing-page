@@ -1,7 +1,7 @@
 import { addPropertyControls, ControlType } from 'framer'
 import { motion, useReducedMotion } from 'framer-motion'
-import { themeControls, themeVars, useAurumStyles, useInView } from './kit'
-import type { ThemeProps } from './kit'
+import { themeControls, themeVars, useAurumStyles, useInView } from './kit.tsx'
+import type { ThemeProps } from './kit.tsx'
 
 type QuoteProps = ThemeProps & {
   quote?: string

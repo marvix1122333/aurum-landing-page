@@ -42,8 +42,9 @@ what makes them behave exactly like the site.
    - `kit.tsx`
    - then any section files you want (`Hero.tsx`, `CollectionGrid.tsx`, …).
 
-   Paste each file's contents into its code file. The relative imports
-   (`from './kit'`, `from './AurumTheme'`) resolve inside Framer's code editor.
+   Paste each file's contents into its code file. The relative imports use
+   explicit file names (`from './kit.tsx'`, `from './AurumTheme.ts'`), which is
+   the convention Framer's code editor expects.
 3. Each section file's default export appears in the **Insert** menu as a
    code component. Drag it onto the canvas and size it to the page width.
 4. Optional: add the component to a Framer page, set its width to `100%` and

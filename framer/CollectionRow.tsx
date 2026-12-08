@@ -9,8 +9,8 @@ import {
   themeVars,
   useAurumStyles,
   useReducedMotion,
-} from './kit'
-import type { Piece, ThemeProps } from './kit'
+} from './kit.tsx'
+import type { Piece, ThemeProps } from './kit.tsx'
 
 type CollectionRowProps = ThemeProps & {
   eyebrow?: string

@@ -1,7 +1,7 @@
 import { addPropertyControls, ControlType } from 'framer'
 import { motion, useReducedMotion } from 'framer-motion'
-import { formatNumber, themeControls, themeVars, useAurumStyles, useCountUp, useInView } from './kit'
-import type { ThemeProps } from './kit'
+import { formatNumber, themeControls, themeVars, useAurumStyles, useCountUp, useInView } from './kit.tsx'
+import type { ThemeProps } from './kit.tsx'
 
 type VisualKind = 'power' | 'components' | 'water' | 'accuracy'
 

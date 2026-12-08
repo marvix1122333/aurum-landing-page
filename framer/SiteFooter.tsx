@@ -6,8 +6,8 @@ import {
   themeControls,
   themeVars,
   useAurumStyles,
-} from './kit'
-import type { ImageValue, ThemeProps } from './kit'
+} from './kit.tsx'
+import type { ImageValue, ThemeProps } from './kit.tsx'
 
 type FooterLink = { label?: string; href?: string }
 type FooterColumn = { title?: string; links?: FooterLink[] }
