@@ -7,7 +7,7 @@ import { OfferPanel } from '../components/product/OfferPanel'
 import { RecentlyViewed } from '../components/product/RecentlyViewed'
 import { RelatedPieces } from '../components/product/RelatedPieces'
 import { ShareButton } from '../components/product/ShareButton'
-import { StickyEnquiryBar } from '../components/product/StickyEnquiryBar'
+import { StickyOrderBar } from '../components/product/StickyOrderBar'
 import { WatchGallery } from '../components/product/WatchGallery'
 import { WatchViewMedia } from '../components/product/WatchViewMedia'
 import { WishlistButton } from '../components/product/WishlistButton'
@@ -194,22 +194,29 @@ export function WatchPage() {
               </ul>
 
               <div ref={ctaRef} className="mt-[clamp(2rem,3vw,2.75rem)]">
-                <button
-                  type="button"
-                  onClick={() => setEnquiryOpen(true)}
+                <Link
+                  to={`/watch/${watch.slug}/order`}
                   style={{ borderRadius: '1.75rem 0 2.25rem 0 / 1.75rem 0 2.5rem 0' }}
                   className="flex h-14 w-full items-center justify-center gap-3 bg-gold px-6 font-body text-[clamp(0.625rem,0.9vw,0.6875rem)] font-medium tracking-[0.22em] text-ink-on-gold uppercase transition-[color,background-color,font-weight] duration-300 hover:bg-gold-hover hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
                 >
-                  Enquire about this piece
+                  Order this piece
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4">
                     <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
                   </svg>
-                </button>
+                </Link>
 
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   <WishlistButton watch={watch} />
                   <ShareButton />
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setEnquiryOpen(true)}
+                  className="mx-auto mt-2 flex min-h-11 items-center justify-center gap-2 px-2 font-body text-[0.625rem] tracking-[0.18em] text-ink-muted uppercase transition-[color,font-weight] duration-300 hover:font-bold hover:text-gold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none"
+                >
+                  Or request a private viewing
+                </button>
               </div>
 
               <p className="mt-4 font-body text-[0.625rem] tracking-[0.18em] text-ink-muted uppercase">
@@ -338,11 +345,7 @@ export function WatchPage() {
       <RecentlyViewed key={watch.slug} current={watch} />
       <RelatedPieces watch={watch} />
 
-      <StickyEnquiryBar
-        watch={watch}
-        anchorRef={ctaRef}
-        onEnquire={() => setEnquiryOpen(true)}
-      />
+      <StickyOrderBar watch={watch} anchorRef={ctaRef} />
 
       <EnquiryDialog watch={watch} open={enquiryOpen} onClose={closeEnquiry} />
     </>

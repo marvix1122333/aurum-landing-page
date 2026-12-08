@@ -2,26 +2,27 @@
 
 ## Overview
 
-Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4, Framer Motion, and Lenis. The home page runs hero → ticker → collection row → 2026 grid → craftsmanship → technical stats → quote; React Router provides `/`, `/collection`, `/watch/:slug` and a 404.
+Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4, Framer Motion, and Lenis. The home page runs hero → ticker → collection row → 2026 grid → craftsmanship → technical stats → quote; React Router provides `/`, `/collection`, `/watch/:slug`, `/watch/:slug/order` (single-piece order), `/wishlist` and a 404.
 
 ## Commands
 
 - `npm run dev` — start the Vite dev server
 - `npm run build` — typecheck with `tsc -b`, then build for production
 - `npm run lint` — run oxlint
-- `npm run audit:responsive` — with the dev server on port 5173, load `/`, `/collection` (plain and filtered) and a product page at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
+- `npm run audit:responsive` — with the dev server on port 5173, load `/`, `/collection` (plain and filtered), a product page and the order page at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
 - `npm run images` — rebuild AVIF/WebP variants and the blur manifest from `public/images/**` with sharp; run it after adding or replacing a photograph
 
 ## Structure
 
-- `src/App.tsx` — router: `/` (home), `/collection`, `/watch/:slug`, `*` (404), all inside `SmoothScroll`
+- `src/App.tsx` — router: `/` (home), `/collection`, `/watch/:slug`, `/watch/:slug/order`, `/wishlist`, `*` (404), all inside `SmoothScroll`
 - `src/components/layout/Layout.tsx` — shared shell (Header, `<Outlet />`, Footer); resets Lenis to the top on navigation and fades each page in
 - `src/components/layout/Footer.tsx` — footer with catalogue, maison and contact columns
 - `src/data/watches.ts` — the catalogue: single source of truth for products (slug, brand, name, ref, finish, price, original price, image, detail image, tagline, description, highlights, chapters, specs, derived gallery views)
 - `scripts/build-images.mjs` — sharp pipeline behind `npm run images`; writes `public/images/optimized/` and `src/data/imageManifest.ts`
 - `src/data/imageManifest.ts` — generated AVIF/WebP variants and inline blur placeholders (never edit by hand)
-- `src/pages/` — routed pages (Home, CollectionPage, WatchPage, NotFound)
-- `src/components/product/` — product gallery, fullscreen lightbox, private offer, enquiry dialog, wishlist, share, accordions, recently viewed and the mobile enquiry bar
+- `src/pages/` — routed pages (Home, CollectionPage, WatchPage, OrderPage, WishlistPage, NotFound)
+- `src/pages/OrderPage.tsx` — single-piece order: details, delivery, payment preference and order summary; confirms in place with an order reference (no payment is taken online)
+- `src/components/product/` — product gallery, fullscreen lightbox, private offer, enquiry dialog, wishlist, share, accordions, recently viewed and the mobile order bar
 - `src/components/collection/` — sticky filter controls and the mobile filter bottom sheet
 - `src/lib/collectionFilters.ts` — filter/sort model, URL query sync and the `useCollectionFilters` hook
 - `src/components/layout/Header.tsx` — header and the mobile off-canvas drawer (focus trap, scroll lock, Escape/backdrop/route close)

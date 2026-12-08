@@ -3,10 +3,10 @@
  *
  * Usage: node scripts/responsive-audit.mjs [baseUrl]
  *
- * Loads the landing page and a product page at every breakpoint we design for,
- * scrolls each page to the end (so in-view animations resolve), then checks
- * that nothing makes the document wider than the viewport. Full-page
- * screenshots are written to AUDIT_OUT (defaults to <tmp>/aurum-shots).
+ * Loads the main pages at every breakpoint we design for, scrolls each page to
+ * the end (so in-view animations resolve), then checks that nothing makes the
+ * document wider than the viewport. Full-page screenshots are written to
+ * AUDIT_OUT (defaults to <tmp>/aurum-shots).
  *
  * Exits with code 1 when any viewport overflows, so it can gate CI.
  */
@@ -26,6 +26,7 @@ const pages = [
     path: '/collection?brand=Rolex&material=Diamond-set&price=20k-40k&sort=discount',
   },
   { name: 'watch', path: '/watch/rose-gold-black-dial-minimalist' },
+  { name: 'order', path: '/watch/rose-gold-black-dial-minimalist/order' },
 ]
 
 await mkdir(outDir, { recursive: true })

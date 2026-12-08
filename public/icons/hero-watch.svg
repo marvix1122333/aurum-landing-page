@@ -26,7 +26,7 @@
 </clipPath>
 
 
-<rect id="aurum-page-backdrop" width="465" height="662" fill="#080706"/>
+<rect id="aurum-page-backdrop" x="-8" y="-8" width="481" height="678" fill="#080706"/>
 <rect width="464.286" height="661.376" fill="url(#pattern0_177_1535)"/>
 <g filter="url(#filter0_iiii_177_1535)">
 <ellipse cx="232.144" cy="330.495" rx="198.336" ry="197.771" fill="url(#paint0_radial_177_1535)"/>

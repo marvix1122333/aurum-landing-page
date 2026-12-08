@@ -1,21 +1,21 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
+import { Link } from 'react-router'
 import { formatPrice, isOnOffer, type Watch } from '../../data/watches'
 import { easeOut } from '../../lib/motion'
 
-type StickyEnquiryBarProps = {
+type StickyOrderBarProps = {
   watch: Watch
   /** The in-page CTA row; the bar appears once it has scrolled away. */
   anchorRef: RefObject<HTMLElement | null>
-  onEnquire: () => void
 }
 
 /**
- * Mobile-only price and enquiry bar. It waits until the main CTA has left the
+ * Mobile-only price and order bar. It waits until the main CTA has left the
  * top of the viewport, then slides up with the safe-area inset respected.
  */
-export function StickyEnquiryBar({ watch, anchorRef, onEnquire }: StickyEnquiryBarProps) {
+export function StickyOrderBar({ watch, anchorRef }: StickyOrderBarProps) {
   const [visible, setVisible] = useState(false)
   const reduceMotion = useReducedMotion()
   const onOffer = isOnOffer(watch)
@@ -50,7 +50,7 @@ export function StickyEnquiryBar({ watch, anchorRef, onEnquire }: StickyEnquiryB
       {visible && (
         <motion.div
           role="region"
-          aria-label="Quick enquiry"
+          aria-label="Quick order"
           initial={reduceMotion ? false : { y: '100%' }}
           animate={{ y: 0 }}
           exit={reduceMotion ? undefined : { y: '100%' }}
@@ -75,17 +75,16 @@ export function StickyEnquiryBar({ watch, anchorRef, onEnquire }: StickyEnquiryB
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onEnquire}
+            <Link
+              to={`/watch/${watch.slug}/order`}
               className="flex h-12 shrink-0 items-center justify-center gap-2 bg-gold px-5 font-body text-[0.625rem] font-medium tracking-[0.18em] text-ink-on-gold uppercase transition-[color,background-color,font-weight] duration-300 hover:bg-gold-hover hover:font-bold focus-visible:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
               style={{ borderRadius: '1.25rem 0 1.5rem 0 / 1.25rem 0 1.75rem 0' }}
             >
-              Enquire
+              Order
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5">
                 <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.4" />
               </svg>
-            </button>
+            </Link>
           </div>
         </motion.div>
       )}
