@@ -12,6 +12,7 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - `npm run audit:responsive` — with the dev server on port 5173, load `/`, `/collection` (plain and filtered), a product page and the order page at 320–1920px, fail on horizontal overflow and save full-page shots to the OS temp folder (`aurum-shots`)
 - `npm run images` — rebuild AVIF/WebP variants and the blur manifest from `public/images/**` with sharp; run it after adding or replacing a photograph
 - `npm run framer:check` — typecheck the Framer component library on its own (`tsc -p framer/tsconfig.json`)
+- `npm run framer:standalone` — rebuild `framer/standalone/*.tsx`, the single-file builds with theme, kit and CSS inlined (run after editing anything in `framer/`)
 - `npm run framer:preview` — serve the code-component preview harness on port 5174 (`/framer/preview/index.html?section=hero`)
 
 ## Structure
@@ -37,6 +38,7 @@ Landing page project scaffolded with Vite + React + TypeScript, Tailwind CSS v4,
 - `src/styles/tokens.css` — single source of truth for design tokens (colors, fonts, layout)
 - `framer/` — Framer code-component library: `AurumTheme.ts` (tokens), `kit.tsx` (shared controls, hooks, artwork, `PieceCard`, injected CSS) and one default-exported section per file (Hero, Ticker, CollectionRow, CollectionGrid, Craftsmanship, TechnicalStats, Quote, SiteHeader, SiteFooter, ProductHero, OrderPanel); `framer/README.md` documents how to paste into Framer and every prop
 - `framer/preview/` — local Vite + Playwright harness for the Framer components; `framer/framer.d.ts` only satisfies local typechecking (neither is copied into Framer)
+- `framer/standalone/` — generated single-file builds (`Hero.tsx`, `SiteHeader.tsx`, …) with theme, kit and CSS inlined, so each one can be pasted into a Framer code file with no dependencies; produced by `standalone/build.mjs` (`npm run framer:standalone`), never edited by hand
 - `src/styles/fonts.css` — self-hosted `@font-face` declarations (Cinzel Decorative)
 - `src/index.css` — Tailwind import, `@theme inline` token-to-utility mapping, `container-site` utility, base styles
 

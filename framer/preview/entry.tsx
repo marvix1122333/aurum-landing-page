@@ -12,6 +12,17 @@ import SiteHeader from '../SiteHeader'
 import SiteFooter from '../SiteFooter'
 import ProductHero from '../ProductHero'
 import OrderPanel from '../OrderPanel'
+import SHero from '../standalone/Hero.tsx'
+import STicker from '../standalone/Ticker.tsx'
+import SCollectionRow from '../standalone/CollectionRow.tsx'
+import SCollectionGrid from '../standalone/CollectionGrid.tsx'
+import SCraftsmanship from '../standalone/Craftsmanship.tsx'
+import STechnicalStats from '../standalone/TechnicalStats.tsx'
+import SQuote from '../standalone/Quote.tsx'
+import SSiteHeader from '../standalone/SiteHeader.tsx'
+import SSiteFooter from '../standalone/SiteFooter.tsx'
+import SProductHero from '../standalone/ProductHero.tsx'
+import SOrderPanel from '../standalone/OrderPanel.tsx'
 
 const sections: Record<string, () => ReactNode> = {
   hero: () => <Hero />,
@@ -34,6 +45,22 @@ const sections: Record<string, () => ReactNode> = {
     />
   ),
   order: () => <OrderPanel />,
+  'standalone-hero': () => <SHero />,
+  'standalone-order': () => <SOrderPanel />,
+  'standalone-product': () => <SProductHero />,
+  'standalone-home': () => (
+    <>
+      <SSiteHeader />
+      <SHero />
+      <STicker />
+      <SCollectionRow />
+      <SCollectionGrid />
+      <SCraftsmanship />
+      <STechnicalStats />
+      <SQuote />
+      <SSiteFooter />
+    </>
+  ),
   home: () => (
     <>
       <SiteHeader />

@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "audit:responsive": "node scripts/responsive-audit.mjs",
     "framer:check": "tsc -p framer/tsconfig.json --noEmit",
+    "framer:standalone": "node framer/standalone/build.mjs",
     "framer:preview": "vite --config framer/preview/vite.config.ts"
   },
   "dependencies": {

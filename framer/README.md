@@ -28,6 +28,8 @@ what makes them behave exactly like the site.
 | `SiteFooter.tsx`        | `SiteFooter`       | Closing columns, mark, tagline and legal lines          |
 | `ProductHero.tsx`       | `ProductHero`      | Product gallery + lightbox, offer, highlights, specs    |
 | `OrderPanel.tsx`        | `OrderPanel`       | Single-piece reservation form with in-place receipt     |
+| `standalone/*.tsx`      | same names         | Generated single-file builds with everything inlined    |
+| `standalone/build.mjs`  | —                  | Rolldown script behind `npm run framer:standalone`      |
 
 `framer.d.ts` is only a local shim so the repo can typecheck outside Framer.
 `preview/` is a local dev harness; neither is needed inside Framer.
@@ -36,6 +38,49 @@ what makes them behave exactly like the site.
 
 ## Install into Framer
 
+Framer has no file import: a `.tsx` file dragged from Finder/Explorer onto the
+canvas is ignored. You create a **code file inside Framer** and paste the source
+into it. Pick one of the two layouts below.
+
+### Option A — standalone files (recommended)
+
+`framer/standalone/` holds one fully inlined file per section, with no imports
+between code files:
+
+```
+standalone/Hero.tsx            standalone/SiteHeader.tsx
+standalone/Ticker.tsx          standalone/SiteFooter.tsx
+standalone/CollectionRow.tsx   standalone/ProductHero.tsx
+standalone/CollectionGrid.tsx  standalone/OrderPanel.tsx
+standalone/Craftsmanship.tsx
+standalone/TechnicalStats.tsx
+standalone/Quote.tsx
+```
+
+For each section:
+
+1. **Assets → Code → Create Code File** (a *Component*, not an Override).
+2. Name it exactly like the file, including the extension — `Hero.tsx`.
+3. Paste the whole file, press `Ctrl+S`.
+4. Open **Insert → Code** and drag the component onto the canvas.
+
+Nothing else has to exist first, and there is no `kit.tsx` / `AurumTheme.ts`
+step. Each file imports only `framer`, `framer-motion` and `react`, which are
+built into Framer.
+
+The only cost is duplication: the shared theme, styles and card helpers are
+copied into every file (roughly 64–84 kB each). To restyle a single instance,
+use its theme controls. To change the defaults for every instance, edit the
+source in `framer/` (or `AurumTheme.ts`) and regenerate:
+
+```bash
+npm run framer:standalone
+```
+
+Do not hand-edit the files in `framer/standalone/` — the script overwrites them.
+
+### Option B — multi-file library
+
 1. In Framer, open **Assets → Code → New Code File**.
 2. Create the files one at a time, using these **exact names**:
    - `AurumTheme.ts`
@@ -43,13 +88,15 @@ what makes them behave exactly like the site.
    - then any section files you want (`Hero.tsx`, `CollectionGrid.tsx`, …).
 
    Paste each file's contents into its code file. The relative imports use
-   explicit file names (`from './kit.tsx'`, `from './AurumTheme.ts'`), which is
-   the convention Framer's code editor expects.
+   explicit file names (`from './kit.tsx'`, `from './AurumTheme.ts'`).
 3. Each section file's default export appears in the **Insert** menu as a
    code component. Drag it onto the canvas and size it to the page width.
 4. Optional: add the component to a Framer page, set its width to `100%` and
    height to **auto** (the `@framerSupportedLayoutWidth` / `Height` annotations
    already declare this).
+
+Keep the names flat and case-sensitive. `kit.tsx` must exist and compile before
+any section that imports it will render.
 
 The components are self-contained: they inject their own stylesheet once
 (`#aurum-framer-kit`), so no global CSS or Tailwind setup is required.
@@ -187,21 +234,25 @@ confirms in place and never takes payment online.
 ## Local development
 
 ```bash
-npm run framer:check     # typecheck the library in isolation
-npm run framer:preview   # http://localhost:5174/framer/preview/index.html?section=hero
+npm run framer:check        # typecheck the library in isolation
+npm run framer:standalone   # rebuild framer/standalone/*.tsx (single-file builds)
+npm run framer:preview      # http://localhost:5174/framer/preview/index.html?section=hero
 ```
 
 `?section=` accepts `hero`, `ticker`, `row`, `grid`, `craft`, `stats`, `quote`,
-`header`, `footer`, `product`, `product-image`, `order` and `home`.
+`header`, `footer`, `product`, `product-image`, `order`, `home` and the matching
+`standalone-*` variants (`standalone-home`, `standalone-order`,
+`standalone-product`).
 
 The preview aliases the `framer` module to `preview/framer-stub.ts`. Inside
 Framer that alias does not exist and the real runtime is used — do not copy the
 stub into Framer.
 
-`preview/shoot.mjs` and `preview/interact.mjs` are Playwright scripts used to
-screenshot each section at 1440px and 390px and to exercise the grid filter,
-mobile menu and order confirmation. They expect the preview server above to be
-running.
+`preview/shoot.mjs`, `preview/shoot-standalone.mjs` and `preview/interact.mjs`
+are Playwright scripts used to screenshot each section at 1440px and 390px, to
+check the generated standalone builds for overflow and console errors, and to
+exercise the grid filter, mobile menu, lightbox and order confirmation. They
+expect the preview server above to be running.
 
 ---
 
